@@ -1,0 +1,1840 @@
+
+bash
+
+cat > /mnt/user-data/outputs/brahmastra_gold_trading_system.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brahmastra Gold Trading System — XAUUSD 30M</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;600&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-bright: #F0C040;
+    --gold-dim: #7A6030;
+    --crimson: #8B1A1A;
+    --dark: #0A0805;
+    --dark-2: #110D07;
+    --dark-3: #1A1208;
+    --dark-4: #221800;
+    --panel: rgba(20,14,6,0.92);
+    --border: rgba(201,168,76,0.25);
+    --border-bright: rgba(201,168,76,0.6);
+    --text: #E8D9B0;
+    --text-dim: #8A7A50;
+    --green: #4CAF7D;
+    --red: #E05050;
+    --blue: #5B9BD5;
+    --purple: #A855F7;
+    --orange: #FF8C00;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 50%, rgba(139,26,26,0.05) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.03) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.03) 60px);
+    pointer-events:none; z-index:0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,8,5,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; gap:0; align-items:stretch;
+    overflow-x:auto;
+    backdrop-filter: blur(12px);
+  }
+  nav button {
+    background:none; border:none; cursor:pointer;
+    color: var(--text-dim);
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px;
+    padding:14px 16px;
+    border-bottom:2px solid transparent;
+    transition:all 0.2s; white-space:nowrap;
+    text-transform:uppercase;
+  }
+  nav button:hover { color:var(--gold); }
+  nav button.active { color:var(--gold-bright); border-bottom-color:var(--gold-bright); }
+
+  /* HEADER */
+  .header {
+    position:relative; z-index:1;
+    text-align:center;
+    padding: 60px 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header .eyebrow {
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px; letter-spacing:4px; color:var(--gold-dim);
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  .header h1 {
+    font-family:'Cinzel',serif; font-size:clamp(28px,5vw,52px);
+    font-weight:900; letter-spacing:3px;
+    background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold-bright) 50%, var(--gold-dim) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text; line-height:1.1;
+  }
+  .header .subtitle {
+    margin-top:12px; font-size:18px; color:var(--text-dim);
+    font-style:italic; letter-spacing:1px;
+  }
+  .header .tags {
+    margin-top:20px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  }
+  .tag {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    padding:4px 10px; border:1px solid var(--border);
+    color:var(--text-dim); letter-spacing:1px; border-radius:2px;
+    transition: all 0.2s;
+  }
+  .tag:hover { border-color:var(--gold-dim); color:var(--gold); }
+  .tag.gold { border-color:var(--gold-dim); color:var(--gold); }
+
+  /* SECTIONS */
+  .section { display:none; position:relative; z-index:1; animation: fadeIn 0.3s ease; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .container { max-width:960px; margin:0 auto; padding:40px 24px; }
+
+  .sec-title {
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:4px;
+    text-transform:uppercase; color:var(--gold-dim);
+    border-bottom:1px solid var(--border); padding-bottom:12px;
+    margin-bottom:32px;
+  }
+  .sec-title span { color:var(--gold); }
+
+  h2 { font-family:'Cinzel',serif; font-size:20px; font-weight:600; color:var(--gold); margin-bottom:16px; }
+  h3 { font-family:'Cinzel',serif; font-size:14px; font-weight:600; color:var(--gold-bright); margin-bottom:10px; letter-spacing:1px; text-transform:uppercase; }
+  p { line-height:1.8; color:var(--text); margin-bottom:12px; }
+
+  /* CARDS */
+  .card {
+    background: var(--panel);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:24px; margin-bottom:20px;
+    position:relative; overflow:hidden;
+  }
+  .card::before {
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
+  }
+  .card.red::before { background: linear-gradient(180deg, var(--red), #5A1A1A); }
+  .card.green::before { background: linear-gradient(180deg, var(--green), #1A5A30); }
+  .card.blue::before { background: linear-gradient(180deg, var(--blue), #1A3A5A); }
+  .card.purple::before { background: linear-gradient(180deg, var(--purple), #3A1A5A); }
+
+  /* COMPONENT GRID */
+  .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-bottom:28px; }
+  .comp-card {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:20px;
+    cursor:pointer;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .comp-card:hover {
+    border-color: var(--gold-dim);
+    background: rgba(30,20,8,0.95);
+    transform: translateY(-2px);
+  }
+  .comp-card::after {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.04), transparent 70%);
+    pointer-events:none;
+  }
+  .comp-card .comp-name {
+    font-family:'Cinzel',serif; font-size:13px; color:var(--gold-bright);
+    margin-bottom:6px; display:flex; align-items:center; gap:8px;
+  }
+  .comp-card .comp-name .dot {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--gold); flex-shrink:0;
+  }
+  .comp-card p { font-size:14px; color:var(--text-dim); margin:0; line-height:1.6; }
+
+  /* RULES LIST */
+  .rules-list { list-style:none; }
+  .rules-list li {
+    padding:12px 0 12px 24px; border-bottom:1px solid rgba(201,168,76,0.1);
+    position:relative; font-size:15px; line-height:1.7;
+  }
+  .rules-list li::before {
+    content:'▸'; position:absolute; left:0; color:var(--gold); font-size:12px; top:15px;
+  }
+  .rules-list li:last-child { border-bottom:none; }
+  .rules-list li strong { color:var(--gold-bright); }
+
+  /* CHECKLIST */
+  .checklist { list-style:none; }
+  .checklist li {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:10px 0; border-bottom:1px solid rgba(201,168,76,0.08);
+    font-size:15px; line-height:1.6; transition: background 0.2s;
+  }
+  .checklist li label { display:flex; align-items:flex-start; gap:12px; cursor:pointer; width:100%; }
+  .checklist li input[type=checkbox] { display:none; }
+  .checklist li .cb {
+    width:18px; height:18px; border:1px solid var(--border-bright);
+    border-radius:2px; flex-shrink:0; margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+  }
+  .checklist li input:checked + .cb {
+    background:var(--gold); border-color:var(--gold-bright);
+    animation: checkPop 0.2s ease;
+  }
+  @keyframes checkPop { 0%{transform:scale(0.8)} 60%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  .checklist li input:checked + .cb::after { content:'✓'; font-size:11px; color:var(--dark); font-weight:bold; }
+  .checklist li .cb-text { flex:1; }
+  .checklist li input:checked ~ .cb-text { color:var(--text-dim); text-decoration:line-through; }
+
+  /* PROGRESS BAR */
+  .checklist-progress {
+    height: 4px; background: var(--dark-4); border-radius: 2px;
+    margin-bottom: 16px; overflow: hidden;
+  }
+  .checklist-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+    border-radius: 2px; transition: width 0.4s ease;
+    width: 0%;
+  }
+  .checklist-meta {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    color:var(--text-dim); letter-spacing:1px;
+    margin-bottom:12px; display:flex; align-items:center; gap:12px;
+  }
+  .checklist-meta .cl-count { color:var(--gold); font-weight:600; }
+
+  .checklist-reset {
+    margin-top:12px;
+    background:none; border:1px solid var(--border);
+    color:var(--text-dim); font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:1px; padding:8px 16px;
+    cursor:pointer; text-transform:uppercase; transition:all 0.2s;
+  }
+  .checklist-reset:hover { border-color:var(--gold-dim); color:var(--gold); }
+
+  /* FLOW STEPS */
+  .flow { display:flex; flex-direction:column; gap:0; }
+  .flow-step {
+    display:flex; gap:20px; align-items:flex-start;
+    padding:0 0 28px 0; position:relative;
+  }
+  .flow-step::before {
+    content:''; position:absolute; left:19px; top:40px;
+    width:2px; height:calc(100% - 12px);
+    background:linear-gradient(180deg, var(--border-bright), transparent);
+  }
+  .flow-step:last-child::before { display:none; }
+  .step-num {
+    width:40px; height:40px; border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-size:14px; color:var(--gold-bright);
+    flex-shrink:0; background:var(--dark-4); z-index:1;
+  }
+  .step-body { flex:1; }
+  .step-body h3 { margin-bottom:6px; }
+  .step-body p { font-size:14px; margin-bottom:0; }
+
+  /* TABLE */
+  .data-table { width:100%; border-collapse:collapse; margin:16px 0; }
+  .data-table th {
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:1px;
+    text-transform:uppercase; color:var(--gold-dim);
+    border-bottom:1px solid var(--border);
+    padding:10px 12px; text-align:left;
+  }
+  .data-table td {
+    padding:10px 12px; font-size:14px;
+    border-bottom:1px solid rgba(201,168,76,0.06); line-height:1.5;
+  }
+  .data-table tr:hover td { background:rgba(201,168,76,0.03); }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td.val { font-family:'JetBrains Mono',monospace; color:var(--gold-bright); font-size:13px; }
+  .data-table td.g { color:var(--green); }
+  .data-table td.r { color:var(--red); }
+
+  /* JOURNAL */
+  .journal-controls {
+    display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; align-items:center;
+  }
+  .journal-controls input, .journal-controls select {
+    background:var(--dark-3); border:1px solid var(--border);
+    color:var(--text); font-family:'Crimson Pro',serif; font-size:15px;
+    padding:8px 12px; border-radius:2px; outline:none;
+  }
+  .journal-controls input:focus, .journal-controls select:focus { border-color:var(--gold-dim); }
+  .journal-controls input[type=date] { color-scheme:dark; }
+
+  .btn {
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px;
+    text-transform:uppercase; padding:10px 20px;
+    border:1px solid var(--border-bright);
+    background:none; color:var(--gold); cursor:pointer;
+    transition:all 0.2s; border-radius:2px;
+  }
+  .btn:hover { background:rgba(201,168,76,0.1); transform:translateY(-1px); }
+  .btn.primary { background:var(--gold-dim); border-color:var(--gold); color:var(--dark); font-weight:600; }
+  .btn.primary:hover { background:var(--gold); }
+  .btn.danger { border-color:var(--crimson); color:var(--red); }
+  .btn.danger:hover { background:rgba(139,26,26,0.2); }
+
+  .journal-form {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:24px; margin-bottom:24px;
+  }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  @media(max-width:600px){ .form-grid { grid-template-columns:1fr; } }
+  .form-field { display:flex; flex-direction:column; gap:6px; }
+  .form-field label {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim);
+  }
+  .form-field input, .form-field select, .form-field textarea {
+    background:var(--dark-4); border:1px solid var(--border);
+    color:var(--text); font-family:'Crimson Pro',serif; font-size:15px;
+    padding:8px 12px; border-radius:2px; outline:none; transition:border-color 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color:var(--gold-dim); }
+  .form-field textarea { resize:vertical; min-height:70px; }
+  .form-field input[type=date] { color-scheme:dark; }
+
+  /* RR LIVE PREVIEW */
+  .rr-preview {
+    background:var(--dark-4); border:1px solid var(--border);
+    border-radius:4px; padding:16px; margin-top:12px;
+    display:flex; gap:24px; flex-wrap:wrap; align-items:center;
+  }
+  .rr-item { text-align:center; }
+  .rr-item .rr-val { font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:var(--gold-bright); }
+  .rr-item .rr-label { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.5px; color:var(--text-dim); text-transform:uppercase; margin-top:4px; }
+  .rr-bar { flex:1; min-width:160px; }
+  .rr-bar-track { height:6px; background:var(--dark-2); border-radius:3px; overflow:hidden; }
+  .rr-bar-fill { height:100%; border-radius:3px; background:var(--green); transition:width 0.4s ease; }
+
+  .journal-entries { display:flex; flex-direction:column; gap:12px; }
+  .journal-entry {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:18px 20px;
+    display:grid; grid-template-columns:auto 1fr auto;
+    gap:16px; align-items:start;
+    transition: border-color 0.2s;
+  }
+  .journal-entry:hover { border-color:var(--border-bright); }
+  .entry-side {
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; flex-shrink:0;
+  }
+  .entry-side.long { background:rgba(76,175,125,0.2); color:var(--green); border:1px solid var(--green); }
+  .entry-side.short { background:rgba(224,80,80,0.2); color:var(--red); border:1px solid var(--red); }
+  .entry-date { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); margin-bottom:4px; }
+  .entry-setup { font-size:13px; color:var(--gold); margin-bottom:4px; font-family:'Cinzel',serif; }
+  .entry-notes { font-size:13px; color:var(--text-dim); line-height:1.5; }
+  .entry-pnl { text-align:right; }
+  .entry-pnl .pnl-val { font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600; }
+  .entry-pnl .pnl-val.pos { color:var(--green); }
+  .entry-pnl .pnl-val.neg { color:var(--red); }
+  .entry-pnl .pnl-rr { font-size:12px; color:var(--text-dim); margin-top:2px; }
+  .entry-del { font-size:14px; cursor:pointer; color:var(--text-dim); margin-top:4px; transition:color 0.2s; }
+  .entry-del:hover { color:var(--red); }
+
+  .stats-row {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:12px; margin-bottom:28px;
+  }
+  .stat-card {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:16px; text-align:center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color:var(--gold-dim); transform:translateY(-1px); }
+  .stat-val { font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:600; color:var(--gold-bright); }
+  .stat-val.pos { color:var(--green); }
+  .stat-val.neg { color:var(--red); }
+  .stat-label { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim); margin-top:4px; }
+
+  .empty-state {
+    text-align:center; padding:48px 24px;
+    color:var(--text-dim); font-style:italic; font-size:16px;
+    border:1px dashed var(--border); border-radius:4px;
+  }
+
+  .divider { border:none; border-top:1px solid var(--border); margin:28px 0; }
+
+  /* BADGES */
+  .badge {
+    display:inline-block; font-family:'JetBrains Mono',monospace;
+    font-size:10px; letter-spacing:1px; padding:3px 8px;
+    border-radius:2px; margin:2px;
+  }
+  .badge.gold { background:rgba(201,168,76,0.15); color:var(--gold); border:1px solid var(--gold-dim); }
+  .badge.green { background:rgba(76,175,125,0.15); color:var(--green); border:1px solid rgba(76,175,125,0.4); }
+  .badge.red { background:rgba(224,80,80,0.15); color:var(--red); border:1px solid rgba(224,80,80,0.4); }
+  .badge.blue { background:rgba(91,155,213,0.15); color:var(--blue); border:1px solid rgba(91,155,213,0.4); }
+
+  /* SIGNAL GRID */
+  .signal-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:600px){ .signal-grid { grid-template-columns:1fr; } }
+  .signal-panel { border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .signal-panel .sp-header {
+    padding:12px 16px; font-family:'Cinzel',serif; font-size:12px;
+    letter-spacing:1px; text-transform:uppercase;
+  }
+  .signal-panel.long .sp-header { background:rgba(76,175,125,0.1); color:var(--green); }
+  .signal-panel.short .sp-header { background:rgba(224,80,80,0.1); color:var(--red); }
+  .signal-panel .sp-body { padding:16px; }
+  .signal-panel .sp-body li {
+    font-size:14px; padding:6px 0;
+    border-bottom:1px solid rgba(201,168,76,0.06); line-height:1.5;
+  }
+  .signal-panel .sp-body li:last-child { border-bottom:none; }
+  .signal-panel .sp-body li::before { content:'✓ '; color:var(--green); font-size:12px; }
+  .signal-panel.short .sp-body li::before { color:var(--red); }
+
+  /* ACCORDION */
+  .accordion { margin-bottom:12px; border:1px solid var(--border); border-radius:4px; overflow:hidden; transition: border-color 0.2s; }
+  .accordion:hover { border-color:var(--border-bright); }
+  .acc-header {
+    padding:14px 18px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--dark-3); font-family:'Cinzel',serif;
+    font-size:13px; color:var(--gold); user-select:none;
+    transition: background 0.2s;
+  }
+  .acc-header:hover { background:var(--dark-4); }
+  .acc-arrow { color:var(--text-dim); transition:transform 0.3s; font-size:12px; flex-shrink:0; margin-left:12px; }
+  .accordion.open .acc-arrow { transform:rotate(180deg); }
+  .acc-body {
+    display:none; padding:16px 18px; background:var(--dark);
+    font-size:14px; line-height:1.8;
+    border-top:1px solid rgba(201,168,76,0.1);
+  }
+  .accordion.open .acc-body { display:block; animation: slideDown 0.2s ease; }
+  @keyframes slideDown { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ALERT BOX */
+  .alert-box {
+    border-left:3px solid var(--gold); padding:14px 18px; margin:16px 0;
+    background:rgba(201,168,76,0.05); font-size:14px; line-height:1.7;
+  }
+  .alert-box.danger { border-color:var(--red); background:rgba(224,80,80,0.05); }
+  .alert-box.success { border-color:var(--green); background:rgba(76,175,125,0.05); }
+  .alert-box .alert-title {
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:1px;
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .alert-box.danger .alert-title { color:var(--red); }
+  .alert-box .alert-title { color:var(--gold); }
+  .alert-box.success .alert-title { color:var(--green); }
+
+  /* RPZ CALCULATOR */
+  .rpz-calc {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:24px; margin-bottom:20px;
+  }
+  .rpz-inputs {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:16px; margin-bottom:20px;
+  }
+  .rpz-input-field { display:flex; flex-direction:column; gap:6px; }
+  .rpz-input-field label {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--text-dim);
+  }
+  .rpz-input-field input {
+    background:var(--dark-4); border:1px solid var(--border);
+    color:var(--text); font-family:'JetBrains Mono',monospace; font-size:15px;
+    padding:10px 12px; border-radius:2px; outline:none; transition:border-color 0.2s;
+  }
+  .rpz-input-field input:focus { border-color:var(--gold); }
+
+  .rpz-output {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px; margin-top:16px;
+  }
+  .rpz-out-card {
+    background:var(--dark-4); border:1px solid var(--border);
+    border-radius:4px; padding:14px; text-align:center;
+  }
+  .rpz-out-card .rpz-val { font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:600; }
+  .rpz-out-card .rpz-label { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:1.5px; color:var(--text-dim); text-transform:uppercase; margin-top:4px; }
+  .rpz-visual { margin:20px 0; }
+  .rpz-bar-container { position:relative; height:40px; border-radius:4px; overflow:hidden; background:var(--dark-2); }
+  .rpz-segment { position:absolute; top:0; height:100%; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:10px; transition: all 0.5s ease; }
+  .rpz-tick { position:absolute; bottom:-20px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); transform:translateX(-50%); white-space:nowrap; }
+
+  /* BIAS DECISION TREE */
+  .bias-tree { display:flex; flex-direction:column; gap:12px; }
+  .bias-row { display:flex; gap:12px; align-items:stretch; flex-wrap:wrap; }
+  .bias-btn {
+    flex:1; min-width:120px; padding:14px 16px;
+    border:1px solid var(--border); border-radius:4px;
+    background:var(--dark-3); cursor:pointer; text-align:center;
+    font-family:'Cinzel',serif; font-size:12px; letter-spacing:1px;
+    color:var(--text-dim); transition:all 0.2s; text-transform:uppercase;
+  }
+  .bias-btn:hover { border-color:var(--gold-dim); color:var(--gold); background:var(--dark-4); }
+  .bias-btn.selected-bull { background:rgba(76,175,125,0.15); border-color:var(--green); color:var(--green); }
+  .bias-btn.selected-bear { background:rgba(224,80,80,0.15); border-color:var(--red); color:var(--red); }
+  .bias-btn.selected-neutral { background:rgba(201,168,76,0.1); border-color:var(--gold-dim); color:var(--gold); }
+  .bias-result {
+    background:var(--dark-3); border:1px solid var(--border);
+    border-radius:4px; padding:20px; margin-top:8px;
+    display:none; animation: fadeIn 0.3s ease;
+  }
+  .bias-result.visible { display:block; }
+  .bias-result h3 { margin-bottom:12px; }
+  .bias-action { font-size:15px; line-height:1.8; }
+  .bias-action .action-line {
+    padding:8px 0; border-bottom:1px solid rgba(201,168,76,0.08);
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .bias-action .action-line:last-child { border-bottom:none; }
+  .bias-action .al-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+  .bias-action .al-text { font-size:14px; line-height:1.6; }
+
+  /* POSITION CALCULATOR */
+  .pos-calc {
+    background:var(--dark-3); border:1px solid var(--border); border-radius:4px; padding:24px;
+  }
+  .pos-calc-inputs {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; margin-bottom:16px;
+  }
+
+  /* TRADE SCORE METER */
+  .score-meter {
+    display:flex; flex-direction:column; gap:8px; margin:16px 0;
+  }
+  .score-row {
+    display:flex; align-items:center; gap:12px; cursor:pointer;
+  }
+  .score-row label {
+    font-size:14px; flex:1; cursor:pointer; user-select:none;
+  }
+  .score-row input[type=checkbox] { display:none; }
+  .score-toggle {
+    width:20px; height:20px; border:1px solid var(--border-bright);
+    border-radius:2px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s;
+  }
+  .score-row input:checked + .score-toggle {
+    background:var(--green); border-color:var(--green);
+  }
+  .score-row input:checked + .score-toggle::after { content:'✓'; font-size:11px; color:var(--dark); font-weight:bold; }
+  .score-display {
+    background:var(--dark-4); border:1px solid var(--border);
+    border-radius:4px; padding:16px; text-align:center; margin-top:12px;
+  }
+  .score-num {
+    font-family:'JetBrains Mono',monospace; font-size:40px; font-weight:600;
+    line-height:1;
+  }
+  .score-stars { font-size:24px; margin:8px 0; }
+  .score-desc { font-size:14px; color:var(--text-dim); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:var(--dark); }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  ::-webkit-scrollbar-thumb:hover { background:var(--gold-dim); }
+
+  @media(max-width:768px){
+    .header { padding:40px 16px 28px; }
+    .container { padding:28px 16px; }
+    nav button { padding:12px 10px; font-size:9px; }
+    .signal-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="eyebrow">XAUUSD · 30-MINUTE · BRAHMASTRA V6.1.1</div>
+  <h1>BRAHMASTRA<br>GOLD TRADING SYSTEM</h1>
+  <div class="subtitle">Extracted from multiple sessions by Ved Prakash — cross-referenced & adapted for XAUUSD</div>
+  <div class="tags">
+    <span class="tag gold">XAUUSD</span>
+    <span class="tag gold">30M TF</span>
+    <span class="tag">SHESHNAG JI</span>
+    <span class="tag">IBZ / ISZ</span>
+    <span class="tag">D-RPZ</span>
+    <span class="tag">CD ZONE</span>
+    <span class="tag">HARKI PODI</span>
+    <span class="tag">CHORE CANDLE</span>
+    <span class="tag">GSLV</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="active" onclick="showTab('components',this)">Components</button>
+  <button onclick="showTab('rpz',this)">RPZ</button>
+  <button onclick="showTab('rules',this)">Rules</button>
+  <button onclick="showTab('entry',this)">Entry System</button>
+  <button onclick="showTab('bias',this)">Bias Tool</button>
+  <button onclick="showTab('checklist',this)">Checklist</button>
+  <button onclick="showTab('params',this)">Params</button>
+  <button onclick="showTab('journal',this)">Journal</button>
+  <button onclick="showTab('faq',this)">FAQs</button>
+</nav>
+
+<!-- ══════════════ COMPONENTS ══════════════ -->
+<div id="tab-components" class="section active">
+<div class="container">
+  <div class="sec-title">Indicator <span>Components</span> — What Every Element Means</div>
+
+  <div class="comp-grid">
+    <div class="comp-card" onclick="expandComp(this,'sheshnag')">
+      <div class="comp-name"><div class="dot" style="background:#F5E642"></div>Sheshnag Ji</div>
+      <p>The dynamic serpentine line — the single most important reference level. Price almost always tests it before any significant move. Never enter without referencing it.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'ibz')">
+      <div class="comp-name"><div class="dot" style="background:#4CAF7D"></div>Institutional Buying Zone (IBZ)</div>
+      <p>Green box — the big elephant's footprint. First-time tests carry very high probability bounces. <em>Angat Ka Paav</em> = institutional demand zone / order block origin.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'isz')">
+      <div class="comp-name"><div class="dot" style="background:#E05050"></div>Institutional Selling Zone (ISZ)</div>
+      <p>Red box / supply zone above. First-time tests give strong rejection. After 3–4 touches it weakens considerably. Where smart money loaded sell orders.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'cd')">
+      <div class="comp-name"><div class="dot" style="background:#5B9BD5"></div>CD Zone (Cylinder Zone)</div>
+      <p>Calculated from first 5–7 minutes of the day. Gives the probable daily range. Gold equivalent = previous session high/low bands. Strongest entries when CD zone aligns with Sheshnag Ji.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'chore')">
+      <div class="comp-name"><div class="dot" style="background:#C9A84C"></div>Chore Candle (Yellow ⭐)</div>
+      <p>Delta divergence candle. Price goes up but volume shows sellers dominating (or vice versa). Strongest reversal signal. MUST appear at a reference zone, never in open space.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'harki')">
+      <div class="comp-name"><div class="dot" style="background:#A855F7"></div>Harki Podi (Fair Value Gap)</div>
+      <p>3-candle formation: O (origin) → N (impulse) → S (settlement). Gap between O and S is the FVG. S closes above N high = direct move. S below N = liquidity grab expected first.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'gslvb')">
+      <div class="comp-name"><div class="dot" style="background:#4CAF7D"></div>GSLV-B (Green/Blue candle)</div>
+      <p>Buyer-dominant candle with volume confirmation. Shows institutional buying. Present above Sheshnag Ji = bull confirmation. Multiple GSLV-B candles = strong up momentum.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'gslvs')">
+      <div class="comp-name"><div class="dot" style="background:#E05050"></div>GSLV-S (Black candle)</div>
+      <p>Seller-dominant candle with volume confirmation. Present below resistance = strong sell signal. A GSLV-S at a supply zone is the highest-probability short setup.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'pz')">
+      <div class="comp-name"><div class="dot" style="background:#F0C040"></div>Point Zero (P₀)</div>
+      <p>Central equilibrium (38.2% Fibonacci). When price bounces from P₀ it targets the 52K level above. Journey from P₀ to 52K is typically fast and strong.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'golden')">
+      <div class="comp-name"><div class="dot" style="background:#FF8C00"></div>Golden Zone (0.618 Fib)</div>
+      <p>Auto-plotted golden ratio zone. If price doesn't reverse at P₀ (38.2%), it falls here. Very high probability reversal. Last line of defence for buyers.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'52k')">
+      <div class="comp-name"><div class="dot" style="background:#E0E0E0"></div>52K Level (61.8% Fib)</div>
+      <p>Upper Fibonacci band (~61.8%). If price breaks above with strength, next major target activates. Breaking 52K with volume = high conviction continuation move.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'rpzcard')">
+      <div class="comp-name"><div class="dot" style="background:#A855F7"></div>D-RPZ (Dynamic Risk–Profit Zone)</div>
+      <p>The computed zone between your entry and target where the trade must move to remain valid. Auto-plots on Brahmastra. See the RPZ tab for the interactive calculator.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'paman')">
+      <div class="comp-name"><div class="dot" style="background:#5B9BD5"></div>Paman Zone</div>
+      <p>Session-opening momentum zone. Strongest at London Open (7:00 GMT) for Gold. Weakens toward midday. Contextual backdrop only — not a standalone entry trigger.</p>
+    </div>
+    <div class="comp-card" onclick="expandComp(this,'getsetgo')">
+      <div class="comp-name"><div class="dot" style="background:#C9A84C"></div>Get Set Go (GSG) Pattern</div>
+      <p>GET = impulse candle. SET = inside/indecisive candle that doesn't break GET's body. GO = candle that breaks the entire formation in impulse direction. Your entry is the GO candle.</p>
+    </div>
+  </div>
+
+  <!-- Expand Modal -->
+  <div id="comp-detail" style="display:none; background:var(--dark-3); border:1px solid var(--border-bright); border-radius:4px; padding:24px; margin-bottom:24px; animation:fadeIn 0.2s ease;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 id="cd-title" style="margin:0"></h3>
+      <button onclick="closeComp()" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:18px;">✕</button>
+    </div>
+    <div id="cd-body" style="font-size:15px;line-height:1.9;color:var(--text);"></div>
+  </div>
+
+  <div class="card">
+    <h3>Dashboard Reading (Info Table)</h3>
+    <p>The Brahmastra dashboard shows real-time bias confluence. For XAUUSD on 30M:</p>
+    <table class="data-table">
+      <tr><th>Field</th><th>What to Read</th><th>Action</th></tr>
+      <tr><td>Daily Bias</td><td class="val">🔴 / 🟢</td><td>Sets your directional lean for the day. Never trade against it with full size.</td></tr>
+      <tr><td>M30 Bias</td><td class="val">Execution TF</td><td>Primary trading timeframe signal. Align your entries here.</td></tr>
+      <tr><td>M5 Bias</td><td class="val">Entry precision</td><td>Fine-tuning entry only — not for direction decisions.</td></tr>
+      <tr><td>Day Type</td><td class="val">Normal / Trend</td><td>Normal = be selective. Trend = trail hard, entries anywhere at zones.</td></tr>
+      <tr><td>IB Type</td><td class="val">Narrow ⭐⭐⭐</td><td>Narrow IB = high expansion probability. Wide IB = inside day likely — caution.</td></tr>
+      <tr><td>CPR Type</td><td class="val">Narrow / Wide</td><td>Narrow CPR = directional day. Wide CPR = choppy, avoid or paper trade only.</td></tr>
+      <tr><td>D-RPZ</td><td class="val">Zone band</td><td>The live risk-profit corridor. Entries inside zone = poor R:R. Wait for price to reach edge.</td></tr>
+    </table>
+  </div>
+
+  <div class="alert-box success">
+    <div class="alert-title">Gold-Specific Adaptation</div>
+    For XAUUSD on 30M, replace IST session times: use <strong>London Open (7:00 GMT)</strong> as your primary zone activation window and <strong>NY Open (13:30 GMT)</strong> as the secondary expansion trigger. The CD Zone maps to the previous day's Gold session range.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ RPZ ══════════════ -->
+<div id="tab-rpz" class="section">
+<div class="container">
+  <div class="sec-title">D-RPZ — <span>Dynamic Risk–Profit Zone</span></div>
+
+  <div class="card">
+    <h3>What is the D-RPZ?</h3>
+    <p>The <strong>Dynamic Risk–Profit Zone (D-RPZ)</strong> is one of the core Brahmastra indicator outputs. It is the auto-calculated corridor between your trade entry and your projected targets, anchored to the current swing structure. It tells you at a glance whether a trade has a valid risk:reward before you enter.</p>
+    <ul class="rules-list">
+      <li><strong>Lower RPZ boundary</strong> = your Stop Loss zone. Price closing below this (for longs) invalidates the setup.</li>
+      <li><strong>Upper RPZ boundary / T1</strong> = First take-profit zone. Minimum 1:1.5 R:R to qualify as a valid trade entry.</li>
+      <li><strong>RPZ width</strong> tells you position sizing. Wide RPZ = reduce lot size so total $ risk stays within 1–1.5% of account.</li>
+      <li><strong>Entry inside RPZ</strong> = poor R:R. Wait for price to reach the edge of the zone (support/resistance boundary) before entering.</li>
+      <li><strong>D-RPZ aligns with Sheshnag Ji</strong> = highest-probability setup. This is the "Triple Confirmation" zone.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <h3>🔢 How Brahmastra Plots D-RPZ</h3>
+    <p>The indicator calculates the RPZ using three inputs from your current chart state:</p>
+    <table class="data-table">
+      <tr><th>Input</th><th>Source</th><th>Role in RPZ</th></tr>
+      <tr><td>Swing High / Low</td><td class="val">Auto from chart</td><td>Sets the structural anchor for the zone range.</td></tr>
+      <tr><td>Sheshnag Ji level</td><td class="val">Dynamic line</td><td>Acts as the central axis of the RPZ calculation.</td></tr>
+      <tr><td>IBZ / ISZ boundary</td><td class="val">Green/Red box</td><td>Defines the SL anchor — the zone low for longs, zone high for shorts.</td></tr>
+      <tr><td>CD Zone range</td><td class="val">Daily range</td><td>Sets the outer limits of how far price is expected to travel (T2/T3).</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:14px;color:var(--text-dim)">The output is a shaded band on your chart. The lower edge is your SL reference; the upper edge is your T1 reference. The midpoint is the "no-man's land" — never enter here.</p>
+  </div>
+
+  <div class="rpz-calc">
+    <h3 style="margin-bottom:20px">⚡ Interactive RPZ Calculator</h3>
+    <div class="rpz-inputs">
+      <div class="rpz-input-field">
+        <label>Direction</label>
+        <select id="rpz-dir" onchange="calcRPZ()" style="background:var(--dark-4);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;padding:10px 12px;border-radius:2px;outline:none;">
+          <option value="long">Long 🟢</option>
+          <option value="short">Short 🔴</option>
+        </select>
+      </div>
+      <div class="rpz-input-field">
+        <label>Entry Price</label>
+        <input type="number" id="rpz-entry" placeholder="e.g. 3285.50" step="0.01" oninput="calcRPZ()">
+      </div>
+      <div class="rpz-input-field">
+        <label>Stop Loss</label>
+        <input type="number" id="rpz-sl" placeholder="e.g. 3270.00" step="0.01" oninput="calcRPZ()">
+      </div>
+      <div class="rpz-input-field">
+        <label>Account Size ($)</label>
+        <input type="number" id="rpz-acct" placeholder="e.g. 10000" step="100" oninput="calcRPZ()" value="10000">
+      </div>
+      <div class="rpz-input-field">
+        <label>Risk % per Trade</label>
+        <input type="number" id="rpz-risk-pct" placeholder="1.5" step="0.1" oninput="calcRPZ()" value="1.5">
+      </div>
+      <div class="rpz-input-field">
+        <label>Pip Value ($/pt)</label>
+        <input type="number" id="rpz-pipval" placeholder="1.00" step="0.01" oninput="calcRPZ()" value="1.00">
+      </div>
+    </div>
+
+    <div id="rpz-output" style="display:none;">
+      <!-- RPZ Visual Bar -->
+      <div class="rpz-visual">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">RPZ Price Corridor</div>
+        <div class="rpz-bar-container" id="rpz-bar">
+          <div class="rpz-segment" id="rpz-seg-sl" style="background:rgba(224,80,80,0.35);color:var(--red);font-size:10px;">SL Zone</div>
+          <div class="rpz-segment" id="rpz-seg-noman" style="background:rgba(201,168,76,0.12);color:var(--text-dim);font-size:10px;">No Entry</div>
+          <div class="rpz-segment" id="rpz-seg-t1" style="background:rgba(76,175,125,0.25);color:var(--green);font-size:10px;">T1</div>
+          <div class="rpz-segment" id="rpz-seg-t2" style="background:rgba(76,175,125,0.35);color:var(--green);font-size:10px;">T2</div>
+          <div class="rpz-segment" id="rpz-seg-t3" style="background:rgba(76,175,125,0.45);color:var(--green);font-size:10px;">T3</div>
+        </div>
+        <div id="rpz-ticks" style="position:relative;height:24px;margin-top:4px;"></div>
+      </div>
+
+      <div class="rpz-output">
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-risk" style="color:var(--red)">—</div>
+          <div class="rpz-label">Risk (pts)</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-t1" style="color:var(--green)">—</div>
+          <div class="rpz-label">T1 (1.5R)</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-t2" style="color:var(--green)">—</div>
+          <div class="rpz-label">T2 (2.5R)</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-t3" style="color:var(--green)">—</div>
+          <div class="rpz-label">T3 (4R)</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-lots" style="color:var(--gold-bright)">—</div>
+          <div class="rpz-label">Lot Size</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-dollar-risk" style="color:var(--red)">—</div>
+          <div class="rpz-label">$ at Risk</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-t1-profit" style="color:var(--green)">—</div>
+          <div class="rpz-label">T1 Profit $</div>
+        </div>
+        <div class="rpz-out-card">
+          <div class="rpz-val" id="out-grade" style="color:var(--gold-bright)">—</div>
+          <div class="rpz-label">RPZ Grade</div>
+        </div>
+      </div>
+    </div>
+    <div id="rpz-placeholder" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);text-align:center;padding:20px;">Enter Entry + Stop Loss to calculate RPZ</div>
+  </div>
+
+  <div class="card">
+    <h3>📐 RPZ Rules for XAUUSD 30M</h3>
+    <ul class="rules-list">
+      <li><strong>Minimum RPZ R:R = 1:1.5.</strong> If the distance from entry to T1 is less than 1.5× your SL distance, do not take the trade. The math does not support it long-term.</li>
+      <li><strong>Wide RPZ = reduce size.</strong> If the SL is more than 25 pts on Gold 30M, halve your lot size so dollar risk stays within 1–1.5% of account.</li>
+      <li><strong>RPZ + Sheshnag Ji = maximum conviction.</strong> When the RPZ lower boundary aligns with Sheshnag Ji, the institutional and mathematical confluence is highest.</li>
+      <li><strong>T1 booking at 50%.</strong> When price reaches T1 (1.5R), close 50% of the position and move SL to entry breakeven. The RPZ is now working for free.</li>
+      <li><strong>T2 target = next major zone.</strong> Let remaining 25–50% trail to T2 using Sheshnag Ji as trailing stop reference.</li>
+      <li><strong>D-RPZ resets daily.</strong> The dynamic version recalculates at the start of each session. Do not carry yesterday's RPZ into today's chart blindly.</li>
+      <li><strong>ISZ broke → RPZ reverses.</strong> If a supply zone (ISZ) breaks with a strong GSLV-B, the old ISZ becomes the new IBZ. The RPZ flips: what was resistance is now your SL anchor for the long trade.</li>
+    </ul>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-title">💡 D-RPZ vs Static Fibonacci</div>
+    The D-RPZ is dynamic — it moves as Sheshnag Ji moves. Unlike a static Fibonacci that stays fixed from a swing, the D-RPZ updates in real-time as institutional zones are confirmed or broken. This is why it's more reliable than standard fib levels for intraday Gold trading.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ RULES ══════════════ -->
+<div id="tab-rules" class="section">
+<div class="container">
+  <div class="sec-title">Core <span>Trading Rules</span> — The Brahmastra Code</div>
+
+  <div class="card">
+    <h3>🔱 The Three Sacred Trade Types</h3>
+    <p>These are the ONLY setups you take. If the trade doesn't fit one of these, you skip it. No exceptions.</p>
+    <div style="margin-top:16px">
+    <div class="accordion open">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        Trade Type 1 — Sheshnag Ji Rejection
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Setup:</strong> Price approaches Sheshnag Ji from below (for longs) or above (for shorts), forms a rejection candle, then a confirmation candle breaks in the direction of the trade.</p>
+        <p><strong>Entry:</strong> Above/below the confirmation candle's close — never on the rejection candle itself.</p>
+        <p><strong>SL:</strong> Below the low of the rejection candle (long) / above the high (short). Keep it tight — SL should be on the other side of Sheshnag Ji.</p>
+        <p><strong>Target:</strong> Next zone: CD Zone → 52K level → supply/demand zone above/below.</p>
+        <p><strong>Gold 30M note:</strong> The rejection candle body should be at least 2× the average candle body. A wick touching Sheshnag + green close = prime long trigger.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        Trade Type 2 — Demand/Supply Zone Bounce (Angat Ka Paav)
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Setup:</strong> Price pulls back into the green IBZ or red ISZ. Wait for a Chore Candle or GSLV confirmation candle INSIDE the zone — not outside it.</p>
+        <p><strong>Rule:</strong> First-time test = highest probability (full size). Second test = medium (75%). Third test or more = skip or significantly reduce size.</p>
+        <p><strong>Entry:</strong> Above the high of the GSLV-B candle (long) / below low of GSLV-S (short).</p>
+        <p><strong>SL:</strong> Below the zone low (long). On Gold 30M: if SL > 20 pts, reduce size by half. If > 30 pts, skip the trade — R:R won't work.</p>
+        <p><strong>Target:</strong> Opposite zone. Minimum 1:1.5 R:R before taking T1.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        Trade Type 3 — Chore Candle (Delta Divergence)
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Setup:</strong> A yellow candle (Chore/Thief candle) appears. Its color contradicts the volume — a green candle where sellers dominated in delta, or a red candle where buyers dominated.</p>
+        <p><strong>Critical Rule:</strong> The Chore Candle MUST appear at a reference zone (Sheshnag Ji, IBZ, ISZ, CD Zone). A Chore candle in open space is meaningless — skip it.</p>
+        <p><strong>Entry:</strong> Direction is opposite to candle color. Green Chore candle at resistance = reversal down. Enter short below the Chore candle's low.</p>
+        <p><strong>Target:</strong> Minimum 1× the size of the Chore candle in direction of trade.</p>
+        <p><strong>Key rule:</strong> One Chore candle = one trade use. Once triggered and price moves, the candle is spent. Do not re-enter off the same candle.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        Bonus: Get Set Go (GSG) Pattern
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>GET:</strong> Strong momentum candle — the impulse. Big green or red body. This creates the zone (institutional footprint).</p>
+        <p><strong>SET:</strong> Indecisive/inside candle that does NOT break the GET candle's body. Consolidation. This builds tension.</p>
+        <p><strong>GO:</strong> Candle that breaks the entire GET+SET structure in the direction of the original impulse. This is your entry.</p>
+        <p><strong>Gold 30M application:</strong> GET creates the zone boundary. SET is the retest — do not enter yet. GO entry is above/below the entire formation, SL below the SET candle's body.</p>
+        <p><strong>Note:</strong> GSG is strongest when it forms at an existing IBZ, ISZ, or Sheshnag Ji level. In isolation, treat as a 1-star setup only.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📜 The 12 Unbreakable Rules</h3>
+    <ul class="rules-list">
+      <li><strong>No Reference, No Trade.</strong> Every single entry must be at a named reference point: Sheshnag Ji, IBZ, ISZ, CD Zone, Harki Podi, D-RPZ edge, or Golden Zone. Never trade in open air.</li>
+      <li><strong>Wait for the Confirmation Candle.</strong> The setup candle identifies the zone. The confirmation candle (GSLV or Chore) is what you actually trade. Never enter on the setup candle itself.</li>
+      <li><strong>10-Candle Rule.</strong> If your target is not hit within 10 candles (= 5 hours on 30M), exit near your entry price. The trade idea has expired. Do not rationalize staying in.</li>
+      <li><strong>No Trading Against Daily Bias with Full Size.</strong> If daily is 🔴 bearish, only take shorts or reduce long size to 25%. Daily bias is the tide — don't swim against it.</li>
+      <li><strong>Wide CPR = No Trade.</strong> When the dashboard shows Wide CPR, the day is choppy. Reduce to paper trading or skip entirely.</li>
+      <li><strong>Narrow IB = Expansion Day.</strong> When IB is Narrow ⭐⭐⭐, price will expand. Highest-probability day — be aggressive on confirmed setups.</li>
+      <li><strong>Never Enter Inside a Zone.</strong> Price touching a zone is not an entry signal. A GSLV or Chore candle forming AT the zone is the signal.</li>
+      <li><strong>3 Touches = Zone Weakening.</strong> After 3+ tests of the same Sheshnag Ji level or supply/demand zone, strength is diminished. Reduce size or skip.</li>
+      <li><strong>Trade Plan Before Every Trade.</strong> Verbally or in writing: "I am taking a [long/short] at [level] because [reference]. My SL is [X]. My T1 is [Y]. My T2 is [Z]."</li>
+      <li><strong>Book Partial at T1.</strong> Always take 50% off at T1. Move SL to entry. Let the rest run with trail. This protects your mindset and locks in profits.</li>
+      <li><strong>Lose Two = Size Down or Stop.</strong> Two consecutive SLs hit: halve your size. Three hits: stop trading for the session. Regroup. The market is not your enemy today.</li>
+      <li><strong>66 Trades to Form the Habit.</strong> The system only becomes instinctive after 66 trades. Paper trade every day even when not live. Chart time is everything.</li>
+    </ul>
+  </div>
+
+  <div class="alert-box danger">
+    <div class="alert-title">❌ The Forbidden Patterns</div>
+    Do NOT enter: (1) first 30 min of London/NY session without zone confirmation, (2) inside a wide CPR zone, (3) more than 3 trades per session on Gold 30M, (4) chasing a move already 70%+ complete, (5) when Sheshnag Ji has been touched 4+ times on the current candle cluster, (6) when your RPZ has SL > 30 pts and you haven't scaled position size accordingly.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ ENTRY SYSTEM ══════════════ -->
+<div id="tab-entry" class="section">
+<div class="container">
+  <div class="sec-title">The <span>Entry System</span> — Step-by-Step Execution</div>
+
+  <div class="card">
+    <h3>⚡ Pre-Session Preparation (Do Before Every Session)</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Read the Dashboard</h3>
+          <p>Check: Daily Bias / M30 Bias / Day Type / IB Type / CPR Type. If CPR is Wide and Day Type is Normal → reduce exposure heavily or skip. If IB is Narrow → expansion day, be ready.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Mark Key Levels</h3>
+          <p>Note: Previous Day High/Low, current Sheshnag Ji level, nearest IBZ and ISZ boxes, D-RPZ levels, CD Zone range. These are your battle lines for the session.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Identify Your Bias</h3>
+          <p>Daily 🔴 + M30 🔴 = only short setups at supply zones. Daily 🟢 + M30 🟢 = only long setups at demand zones. Conflicting bias = "Be Selective" mode — only ⭐⭐⭐⭐ setups qualify. Use the Bias Tool tab.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Set Alerts, Not Screen-Watch</h3>
+          <p>Place price alerts at: Sheshnag Ji level, IBZ top/bottom, ISZ top/bottom, D-RPZ boundary edges. You don't watch the screen — you get called to it when price arrives.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Calculate RPZ in Advance</h3>
+          <p>Before the session opens, plug yesterday's close and your identified SL zone into the RPZ Calculator. Know your lot size and targets before the market opens — not during it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 The Entry Decision Framework — Star Rating</h3>
+    <p>Rate every potential trade before entering. Higher stars = larger position size. Never enter a 1-star trade on a conflicting bias day.</p>
+    <table class="data-table">
+      <tr><th>Stars</th><th>Conditions Met</th><th>Size Allowed</th></tr>
+      <tr><td>⭐</td><td>1 reference point only, no volume confirmation</td><td class="val">25% normal size</td></tr>
+      <tr><td>⭐⭐</td><td>Reference + one confirmation (GSLV or Chore)</td><td class="val">50% normal size</td></tr>
+      <tr><td>⭐⭐⭐</td><td>Reference + GSLV/Chore + Sheshnag Ji nearby</td><td class="val">75% normal size</td></tr>
+      <tr><td>⭐⭐⭐⭐</td><td>All above + Paman/CD Zone + daily bias + D-RPZ edge alignment</td><td class="val g">100% normal size</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:14px;color:var(--text-dim)">→ Use the interactive Trade Quality Scorer below to rate your setup in real-time before entering.</p>
+  </div>
+
+  <!-- Trade Quality Scorer -->
+  <div class="card blue">
+    <h3>🧮 Live Trade Quality Scorer</h3>
+    <p style="font-size:14px;color:var(--text-dim);margin-bottom:16px;">Check off each condition that is currently true for your setup:</p>
+    <div class="score-meter" id="score-meter">
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> Price is at a named reference (Sheshnag Ji / IBZ / ISZ / CD Zone)</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> A GSLV-B or GSLV-S candle has formed at the zone (not anticipated)</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> Chore candle present at the reference zone</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> M30 bias aligns with trade direction</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> Daily bias aligns OR is neutral (not opposing)</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> This is the 1st or 2nd test of this zone</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> Paman Zone or CD Zone confirms the setup</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> D-RPZ edge aligns with entry level (min 1:1.5 R:R)</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> CPR is Narrow (directional day confirmed)</label></div>
+      <div class="score-row"><label><input type="checkbox" onchange="updateScore()"><div class="score-toggle"></div> I can state entry, SL, T1, T2 clearly right now</label></div>
+    </div>
+    <div class="score-display" id="score-display">
+      <div class="score-num" id="score-num" style="color:var(--text-dim)">0/10</div>
+      <div class="score-stars" id="score-stars">—</div>
+      <div class="score-desc" id="score-desc" style="color:var(--text-dim)">Check conditions above</div>
+    </div>
+    <button class="checklist-reset" onclick="resetScore()" style="margin-top:12px">Reset ↺</button>
+  </div>
+
+  <div class="signal-grid">
+    <div class="signal-panel long">
+      <div class="sp-header">🟢 LONG SETUP CONDITIONS</div>
+      <div class="sp-body">
+        <ul class="rules-list" style="list-style:none;padding:0">
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Daily OR M30 bias is 🟢</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Price enters IBZ (green box) — first or second test</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Sheshnag Ji below as support</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">GSLV-B candle forms in zone</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">D-RPZ lower edge aligns with zone</li>
+          <li style="padding:6px 0;font-size:14px">Entry above GSLV-B high; SL below zone low</li>
+        </ul>
+      </div>
+    </div>
+    <div class="signal-panel short">
+      <div class="sp-header">🔴 SHORT SETUP CONDITIONS</div>
+      <div class="sp-body">
+        <ul class="rules-list" style="list-style:none;padding:0">
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Daily OR M30 bias is 🔴</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Price enters ISZ (red box) — first or second test</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Sheshnag Ji above as resistance</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">GSLV-S (black candle) forms in zone</li>
+          <li style="padding:6px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:14px">Chore candle (yellow) at zone is bonus</li>
+          <li style="padding:6px 0;font-size:14px">Entry below GSLV-S low; SL above zone high</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>📐 Targets & Exit Rules for XAUUSD 30M</h3>
+    <table class="data-table">
+      <tr><th>Target</th><th>Level</th><th>Action</th></tr>
+      <tr><td>T1</td><td class="val">1.5R (min 15–20 pts)</td><td>Book 50% of position. Move SL to entry breakeven immediately.</td></tr>
+      <tr><td>T2</td><td class="val">2.5R / Next zone</td><td>Book 25% more. Trail SL to just below T1 area.</td></tr>
+      <tr><td>T3</td><td class="val">4R / Major S/D zone</td><td>Let final 25% trail with Sheshnag Ji as trailing stop reference.</td></tr>
+      <tr><td>Time Stop</td><td class="val">10 candles (5 hrs)</td><td>T1 not hit → exit entire position near entry. Trade idea expired.</td></tr>
+      <tr><td>Mental Stop</td><td class="val">2 losses this session</td><td>Reduce to 50% size. 3rd loss = flat everything, session over.</td></tr>
+    </table>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-title">💡 The Triple Confirmation (Highest Probability Setup)</div>
+    When Sheshnag Ji + IBZ/ISZ + D-RPZ edge + Harki Podi all align at the SAME price level → this is "Triple Confirmation." Enter with 100% size. T1 and trail the remainder aggressively. These setups occur 2–3 times per week on XAUUSD 30M.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ BIAS TOOL ══════════════ -->
+<div id="tab-bias" class="section">
+<div class="container">
+  <div class="sec-title">Interactive <span>Bias Decision Tool</span></div>
+
+  <div class="card">
+    <h3>📡 Step 1 — Select Daily Bias</h3>
+    <div class="bias-row">
+      <div class="bias-btn" id="bias-daily-bull" onclick="setBias('daily','bull')">🟢 Bullish Daily</div>
+      <div class="bias-btn" id="bias-daily-bear" onclick="setBias('daily','bear')">🔴 Bearish Daily</div>
+      <div class="bias-btn" id="bias-daily-neutral" onclick="setBias('daily','neutral')">⚪ Neutral / Mixed</div>
+    </div>
+  </div>
+
+  <div class="card" id="bias-step2" style="display:none;">
+    <h3>📊 Step 2 — Select M30 Bias</h3>
+    <div class="bias-row">
+      <div class="bias-btn" id="bias-m30-bull" onclick="setBias('m30','bull')">🟢 Bullish M30</div>
+      <div class="bias-btn" id="bias-m30-bear" onclick="setBias('m30','bear')">🔴 Bearish M30</div>
+      <div class="bias-btn" id="bias-m30-neutral" onclick="setBias('m30','neutral')">⚪ Neutral / Choppy</div>
+    </div>
+  </div>
+
+  <div class="card" id="bias-step3" style="display:none;">
+    <h3>⚡ Step 3 — CPR Type Today</h3>
+    <div class="bias-row">
+      <div class="bias-btn" id="bias-cpr-narrow" onclick="setBias('cpr','narrow')">⭐⭐⭐ Narrow CPR</div>
+      <div class="bias-btn" id="bias-cpr-wide" onclick="setBias('cpr','wide')">⚠️ Wide CPR</div>
+    </div>
+  </div>
+
+  <div class="bias-result" id="bias-result">
+    <h3 id="bias-result-title"></h3>
+    <div class="bias-action" id="bias-result-body"></div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <h3>🔁 Bias Quick Reference</h3>
+    <table class="data-table">
+      <tr><th>Daily</th><th>M30</th><th>Mode</th><th>Allowed Trades</th><th>Size</th></tr>
+      <tr><td class="g">🟢 Bull</td><td class="g">🟢 Bull</td><td style="color:var(--green)">Full Bull</td><td>Longs at IBZ / Sheshnag Ji</td><td class="val g">100%</td></tr>
+      <tr><td class="g">🟢 Bull</td><td class="r">🔴 Bear</td><td style="color:var(--gold)">Be Selective</td><td>⭐⭐⭐⭐ longs only, no shorts</td><td class="val">50%</td></tr>
+      <tr><td class="r">🔴 Bear</td><td class="r">🔴 Bear</td><td style="color:var(--red)">Full Bear</td><td>Shorts at ISZ / Sheshnag Ji</td><td class="val g">100%</td></tr>
+      <tr><td class="r">🔴 Bear</td><td class="g">🟢 Bull</td><td style="color:var(--gold)">Be Selective</td><td>⭐⭐⭐⭐ shorts only. No FOMO longs.</td><td class="val">50%</td></tr>
+      <tr><td>⚪ Neutral</td><td>Any</td><td style="color:var(--text-dim)">Caution</td><td>Only 4-star setups at extreme zones</td><td class="val">25–50%</td></tr>
+      <tr><td>Any</td><td>Any</td><td style="color:var(--red)">Wide CPR</td><td>Paper trade only. No live entries.</td><td class="val r">0%</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ CHECKLIST ══════════════ -->
+<div id="tab-checklist" class="section">
+<div class="container">
+  <div class="sec-title">Pre-Trade <span>Checklist</span> — Never Enter Without Completing This</div>
+
+  <div class="card">
+    <h3>🌅 Pre-Session Setup (Before Market Opens)</h3>
+    <div class="checklist-meta">
+      <span>Progress: <span class="cl-count" id="pre-count">0/10</span></span>
+    </div>
+    <div class="checklist-progress"><div class="checklist-progress-fill" id="pre-bar"></div></div>
+    <ul class="checklist" id="cl-pre">
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Read Brahmastra dashboard — note Daily Bias, M30 Bias, Day Type</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Check IB Type — Narrow = expansion day (high opportunity), Wide = inside day (caution)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Check CPR Type — if Wide, reduce size or skip session entirely</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Mark Previous Day High and Previous Day Low on chart</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Identify current Sheshnag Ji level (the golden serpentine line)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Identify nearest IBZ (green box) above and below price</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Identify nearest ISZ (red box) above and below price</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Note D-RPZ levels from the dashboard — know your lot size before market opens</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Determine daily bias direction — only hunt setups that align with it</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-pre','pre-bar','pre-count',10)"><div class="cb"></div><span class="cb-text">Set price alerts at key zones (Sheshnag Ji, IBZ top/bottom, ISZ top/bottom)</span></label></li>
+    </ul>
+    <button class="checklist-reset" onclick="resetCL('cl-pre','pre-bar','pre-count',10)">Reset ↺</button>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Pre-Entry Confirmation (Before Clicking Buy/Sell)</h3>
+    <div class="checklist-meta">
+      <span>Progress: <span class="cl-count" id="entry-count">0/10</span></span>
+    </div>
+    <div class="checklist-progress"><div class="checklist-progress-fill" id="entry-bar"></div></div>
+    <ul class="checklist" id="cl-entry">
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">Price is AT a named reference level (Sheshnag Ji / IBZ / ISZ / CD Zone / Golden Zone)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">A GSLV-B or GSLV-S (or Chore candle) has FORMED at the reference — not anticipated, actually printed</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">Trade direction aligns with M30 bias (or at minimum does not oppose Daily bias)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">This is the 1st or 2nd test of the zone (not the 3rd or more)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">I can state my trade plan aloud: entry price, SL level, T1, T2</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">SL size is acceptable — max 1.5% of account risk on this position</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">R:R ratio is minimum 1:1.5 to T1 (verified in RPZ calculator)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">I have not already taken 3 trades this session (maximum 3 on XAUUSD 30M)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">I have not had 2+ losses already this session (if so, size is halved)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-entry','entry-bar','entry-count',10)"><div class="cb"></div><span class="cb-text">CPR is not Wide today (if Wide, this trade is skipped regardless of setup quality)</span></label></li>
+    </ul>
+    <button class="checklist-reset" onclick="resetCL('cl-entry','entry-bar','entry-count',10)">Reset ↺</button>
+  </div>
+
+  <div class="card">
+    <h3>📤 Trade Management (After Entry)</h3>
+    <div class="checklist-meta">
+      <span>Progress: <span class="cl-count" id="manage-count">0/7</span></span>
+    </div>
+    <div class="checklist-progress"><div class="checklist-progress-fill" id="manage-bar"></div></div>
+    <ul class="checklist" id="cl-manage">
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">SL order placed immediately after entry — no naked trades ever</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">T1 target marked on chart before the trade starts moving</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">At T1: booked 50% of position, SL moved to breakeven on remainder</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">10-candle timer started — noted the expiry candle number</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">Watching chart structure, not the P&L dollar number</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">Trailing SL to previous Sheshnag Ji level after T1 hit</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-manage','manage-bar','manage-count',7)"><div class="cb"></div><span class="cb-text">Not adding to a losing position — accepting the SL if it hits</span></label></li>
+    </ul>
+    <button class="checklist-reset" onclick="resetCL('cl-manage','manage-bar','manage-count',7)">Reset ↺</button>
+  </div>
+
+  <div class="card">
+    <h3>📊 Post-Session Review</h3>
+    <div class="checklist-meta">
+      <span>Progress: <span class="cl-count" id="post-count">0/7</span></span>
+    </div>
+    <div class="checklist-progress"><div class="checklist-progress-fill" id="post-bar"></div></div>
+    <ul class="checklist" id="cl-post">
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Screenshot every trade taken (entry & exit) saved</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Journal entry completed for each trade in the Journal tab</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Identified which trade type each was (Type 1 / 2 / 3 / GSG)</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Reviewed: did I follow the checklist before each entry?</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Noted any emotional reactions — FOMO, revenge, hesitation</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Identified 1 thing I did well and 1 thing to improve tomorrow</span></label></li>
+      <li><label><input type="checkbox" onchange="updateCL('cl-post','post-bar','post-count',7)"><div class="cb"></div><span class="cb-text">Updated 66-trade habit log (minimum 15 minutes chart time today)</span></label></li>
+    </ul>
+    <button class="checklist-reset" onclick="resetCL('cl-post','post-bar','post-count',7)">Reset ↺</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PARAMS ══════════════ -->
+<div id="tab-params" class="section">
+<div class="container">
+  <div class="sec-title">Brahmastra <span>Settings</span> for XAUUSD 30M</div>
+
+  <div class="card">
+    <h3>⚙️ Recommended Brahmastra Indicator Settings</h3>
+    <table class="data-table">
+      <tr><th>Setting</th><th>Value</th><th>Notes</th></tr>
+      <tr><td>Higher Timeframe</td><td class="val">Daily (D)</td><td>For bias and major structural zones</td></tr>
+      <tr><td>Chart Timeframe</td><td class="val">30M</td><td>Primary execution frame for all setups</td></tr>
+      <tr><td>Lower Timeframe</td><td class="val">5M</td><td>Entry refinement only — not for direction</td></tr>
+      <tr><td>Session Time</td><td class="val">London Open</td><td>7:00–10:00 GMT for Gold (primary window)</td></tr>
+      <tr><td>Internal SMC Structure</td><td class="val">OFF</td><td>Enable only after 66 trades of experience with core system</td></tr>
+      <tr><td>Swing SMC Structure</td><td class="val">Strength labels ON</td><td>Keep recent high/low strength labels visible</td></tr>
+      <tr><td>GSLV Display</td><td class="val">ON</td><td>Shows buyer/seller dominant candles — essential</td></tr>
+      <tr><td>Harki Podi (FVG)</td><td class="val">ON</td><td>Fair Value Gap detection across all timeframes</td></tr>
+      <tr><td>Golden Zone</td><td class="val">ON</td><td>0.618 Fibonacci auto-plot</td></tr>
+      <tr><td>Point Zero / 52K / 7N</td><td class="val">ON</td><td>Internal balance levels (38.2%, 61.8%, 78.6%)</td></tr>
+      <tr><td>D-RPZ Display</td><td class="val">ON</td><td>Dynamic Risk-Profit Zone — always visible</td></tr>
+      <tr><td>Equal High/Low (EQL)</td><td class="val">ON</td><td>Liquidity targets above/below</td></tr>
+      <tr><td>Weekly CD Zone</td><td class="val">ON</td><td>For swing context and weekly range awareness</td></tr>
+      <tr><td>Extended Lines</td><td class="val">ON initially</td><td>Can hide once you memorize zone placements</td></tr>
+    </table>
+  </div>
+
+  <div class="card red">
+    <h3>📊 Risk Parameters for XAUUSD 30M</h3>
+    <table class="data-table">
+      <tr><th>Parameter</th><th>Value</th><th>Rationale</th></tr>
+      <tr><td>Max trades per session</td><td class="val g">3</td><td>Quality over quantity. More = emotional degradation guaranteed.</td></tr>
+      <tr><td>Max risk per trade</td><td class="val g">1–1.5%</td><td>Survive losing streaks without psychological damage.</td></tr>
+      <tr><td>Daily loss limit</td><td class="val r">−2.5%</td><td>3 full SLs in a row = off for the day, no exceptions.</td></tr>
+      <tr><td>Min R:R for entry</td><td class="val g">1:1.5</td><td>T1 must offer at least 1.5× risk before taking the trade.</td></tr>
+      <tr><td>T1 booking</td><td class="val g">50% at 1.5R</td><td>Locks profit, removes emotional pressure from remaining position.</td></tr>
+      <tr><td>SL width (30M Gold)</td><td class="val">10–25 pts</td><td>Scale lot size so 25 pts = max 1.5% account risk.</td></tr>
+      <tr><td>Trailing trigger</td><td class="val">After T1 hit</td><td>Trail below last Sheshnag Ji on remaining 50%.</td></tr>
+      <tr><td>10-candle time stop</td><td class="val">5 hours</td><td>10 × 30M = 5 hrs. Trade idea expires — exit near entry.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🕐 Gold 30M Trading Windows (GMT)</h3>
+    <table class="data-table">
+      <tr><th>Window</th><th>Time (GMT)</th><th>Quality</th><th>Notes</th></tr>
+      <tr><td>Pre-London</td><td class="val">5:00–7:00</td><td>⭐</td><td>Low volatility. Zone watching only — no entries.</td></tr>
+      <tr><td>London Open ★</td><td class="val">7:00–9:30</td><td>⭐⭐⭐⭐</td><td>Best window. High volume, clean zone breakouts. Primary session.</td></tr>
+      <tr><td>London Mid</td><td class="val">9:30–12:00</td><td>⭐⭐⭐</td><td>Good continuation setups. Watch for 10-candle expiry.</td></tr>
+      <tr><td>NY Open ★</td><td class="val">13:30–15:00</td><td>⭐⭐⭐⭐</td><td>Second best window. Often retests London levels. High momentum.</td></tr>
+      <tr><td>NY Afternoon</td><td class="val">15:00–17:00</td><td>⭐⭐</td><td>Fading momentum. Trail only — no new entries.</td></tr>
+      <tr><td>After NY</td><td class="val">17:00+</td><td>⭐</td><td>Avoid. Low volume, stop hunts common. Session over.</td></tr>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ JOURNAL ══════════════ -->
+<div id="tab-journal" class="section">
+<div class="container">
+  <div class="sec-title">Trade <span>Journal</span> — Every Trade, Every Lesson</div>
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-label">Total Trades</div></div>
+    <div class="stat-card"><div class="stat-val pos" id="stat-wins">0</div><div class="stat-label">Winners</div></div>
+    <div class="stat-card"><div class="stat-val neg" id="stat-losses">0</div><div class="stat-label">Losers</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-wr">—</div><div class="stat-label">Win Rate</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-pnl">0</div><div class="stat-label">Total PnL (pts)</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-avgrr">—</div><div class="stat-label">Avg R:R</div></div>
+    <div class="stat-card"><div class="stat-val" id="stat-66">0</div><div class="stat-label">/ 66 Habit</div></div>
+  </div>
+
+  <!-- 66-trade progress -->
+  <div style="margin-bottom:24px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:8px;">66-Trade Habit Progress</div>
+    <div class="checklist-progress" style="height:8px;">
+      <div class="checklist-progress-fill" id="habit-bar" style="background:linear-gradient(90deg,var(--gold-dim),var(--gold-bright))"></div>
+    </div>
+    <div id="habit-label" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);margin-top:6px;">0 of 66 trades completed</div>
+  </div>
+
+  <div class="journal-form">
+    <h3 style="margin-bottom:20px">New Trade Entry</h3>
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Date</label>
+        <input type="date" id="j-date">
+      </div>
+      <div class="form-field">
+        <label>Session</label>
+        <select id="j-session">
+          <option value="London Open">London Open (7:00–9:30 GMT)</option>
+          <option value="London Mid">London Mid (9:30–12:00 GMT)</option>
+          <option value="NY Open">NY Open (13:30–15:00 GMT)</option>
+          <option value="NY Afternoon">NY Afternoon (15:00–17:00 GMT)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Direction</label>
+        <select id="j-side">
+          <option value="long">Long 🟢</option>
+          <option value="short">Short 🔴</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Setup Type</label>
+        <select id="j-setup">
+          <option value="Type 1 — Sheshnag Ji Rejection">Type 1 — Sheshnag Ji Rejection</option>
+          <option value="Type 2 — IBZ/ISZ Zone Bounce">Type 2 — IBZ/ISZ Zone Bounce</option>
+          <option value="Type 3 — Chore Candle">Type 3 — Chore Candle (Delta Divergence)</option>
+          <option value="Get Set Go (GSG)">Get Set Go (GSG) Pattern</option>
+          <option value="Harki Podi Trade">Harki Podi (FVG) Trade</option>
+          <option value="CD Zone Trade">CD Zone Trade</option>
+          <option value="D-RPZ Edge Trade">D-RPZ Edge Trade</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Entry Price</label>
+        <input type="number" id="j-entry" placeholder="e.g. 3285.50" step="0.01" oninput="liveRR()">
+      </div>
+      <div class="form-field">
+        <label>Exit Price</label>
+        <input type="number" id="j-exit" placeholder="e.g. 3310.00" step="0.01" oninput="liveRR()">
+      </div>
+      <div class="form-field">
+        <label>Stop Loss</label>
+        <input type="number" id="j-sl" placeholder="e.g. 3270.00" step="0.01" oninput="liveRR()">
+      </div>
+      <div class="form-field">
+        <label>Star Rating</label>
+        <select id="j-stars">
+          <option value="1">⭐ (1 star — 25% size)</option>
+          <option value="2">⭐⭐ (2 stars — 50% size)</option>
+          <option value="3" selected>⭐⭐⭐ (3 stars — 75% size)</option>
+          <option value="4">⭐⭐⭐⭐ (4 stars — 100% size)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Daily Bias</label>
+        <select id="j-bias">
+          <option value="Bullish">🟢 Bullish</option>
+          <option value="Bearish">🔴 Bearish</option>
+          <option value="Neutral">⚪ Neutral / Conflicting</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Followed Checklist?</label>
+        <select id="j-checklist">
+          <option value="Yes">Yes ✓ (all conditions met)</option>
+          <option value="Partial">Partial ⚠ (most conditions)</option>
+          <option value="No">No ✗ (skipped checklist)</option>
+        </select>
+      </div>
+    </div>
+    <!-- Live R:R preview -->
+    <div class="rr-preview" id="rr-preview" style="display:none;">
+      <div class="rr-item"><div class="rr-val" id="rr-risk" style="color:var(--red)">—</div><div class="rr-label">Risk (pts)</div></div>
+      <div class="rr-item"><div class="rr-val" id="rr-reward" style="color:var(--green)">—</div><div class="rr-label">Reward (pts)</div></div>
+      <div class="rr-item"><div class="rr-val" id="rr-ratio">—</div><div class="rr-label">R:R Ratio</div></div>
+      <div class="rr-bar">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;" id="rr-grade">Grade</div>
+        <div class="rr-bar-track"><div class="rr-bar-fill" id="rr-bar-fill"></div></div>
+      </div>
+    </div>
+    <div class="form-field" style="margin:16px 0;">
+      <label>Trade Notes / Observations</label>
+      <textarea id="j-notes" placeholder="What was the setup? What reference was used? How did you manage it? What did you learn?"></textarea>
+    </div>
+    <div class="form-field" style="margin-bottom:0">
+      <label>Emotion Rating (1=Disciplined, 5=Emotional)</label>
+      <select id="j-emotion">
+        <option value="1">1 — Fully disciplined, followed the plan</option>
+        <option value="2">2 — Mostly disciplined, minor deviations</option>
+        <option value="3">3 — Some emotions crept in</option>
+        <option value="4">4 — Emotional decisions made</option>
+        <option value="5">5 — Revenge / FOMO / fear driven</option>
+      </select>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn primary" onclick="addTrade()">Log Trade ▸</button>
+      <button class="btn" onclick="clearForm()">Clear</button>
+    </div>
+  </div>
+
+  <div id="journal-entries" class="journal-entries">
+    <div class="empty-state">No trades logged yet. Your journal is waiting for its first entry.</div>
+  </div>
+
+  <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn danger" onclick="clearJournal()" id="clear-journal-btn" style="display:none">Clear All Trades</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<div id="tab-faq" class="section">
+<div class="container">
+  <div class="sec-title">Common <span>Questions</span> — From the Brahmastra Sessions</div>
+
+  <div class="accordion open">
+    <div class="acc-header" onclick="toggleAcc(this)">How many times should a zone be tested before I stop trading it? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>1st test = highest probability (full size). 2nd test = good (75% size). 3rd test = neutral (50% or skip). 4th+ = avoid entirely. As Ved says: "Even Sheshnag Ji becomes weak after 4–5 candles touching it." The power of a zone lies entirely in its freshness — institutional orders there have been absorbed.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">What if daily bias contradicts M30 bias? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>This is "Be Selective" mode. Daily 🔴 + M30 🟢 = only take 4-star setups in the M30 direction, no 1–3 star entries. Reduce size to 50%. You can take M30-direction trades but with a tighter SL and smaller size — you're trading against the bigger tide. When in doubt, skip and paper trade the session.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">What is the difference between Harki Podi and a regular FVG? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>They are functionally the same concept. Harki Podi is the Brahmastra system's name for Fair Value Gap. The difference is that Brahmastra auto-identifies it using volume-weighted criteria: the N (impulse) candle must show buyer/seller dominance in the GSLV system to qualify as a valid Harki Podi. A regular FVG is just three candles with a gap — Harki Podi requires volume confirmation. This filters out a lot of low-quality gaps.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">When does the 10-candle rule reset? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>It starts from your entry candle. Count 10 candles forward on the 30M chart = 5 hours. If T1 is not reached, exit near your entry to preserve capital and psychology. The 10-candle rule does NOT apply if your trade is clearly in profit and trending — it's specifically for range-bound/stalled trades. If price never crosses more than 5 points against or for you in 10 candles, exit — the setup has failed.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">Can I use this on Gold (XAUUSD) the same as Bank Nifty? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>Yes, with adaptations. The core principles (zones, Sheshnag Ji, GSLV, Chore candle, D-RPZ) are universal. For Gold specifically: (1) London Open and NY Open replace 9:15/9:30 IST windows, (2) the "session" in the Paman zone concept maps to London session, (3) the CD Zone maps to previous day's Gold range, (4) typical Gold 30M move after zone break is 30–80 pts — calibrate targets accordingly. The indicator was confirmed working on XAUUSD.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">Why did the ISZ "break" on my chart and price shot up? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>This is a breakout trade. When a supply zone (ISZ) breaks with a strong GSLV-B candle and volume, it transitions from resistance to support. The correct trade is to wait for a retest of the broken ISZ from above, then go long — old supply is now new support. The D-RPZ recalculates instantly on a break, giving you the new long entry's risk corridor.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">How do I build the 66-trade habit? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>Start with 15 minutes of chart time daily — even outside market hours on a replay or historical chart. Each valid Brahmastra setup you identify and "paper trade" counts toward 66. Use the journal to track them. The first 33 trades eliminate bad habits (FOMO, anticipation, zone confusion). The next 33 build instincts. After 66, the system becomes reflexive — you'll see a Sheshnag Ji rejection and know immediately without consciously thinking through the rules.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">What is the D-RPZ and how is it different from a regular S/R level? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>The D-RPZ (Dynamic Risk–Profit Zone) is a calculated corridor, not a static level. It combines Sheshnag Ji's position, the IBZ/ISZ boundaries, and the current swing structure to give you a live band showing: lower edge = your SL anchor, upper edge = your T1 target, and the midpoint = "no-man's land" (entering here gives poor R:R). It updates in real-time as Sheshnag Ji moves. A regular S/R level stays fixed from where you drew it — the D-RPZ is adaptive.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">My SL is too wide on Gold 30M. What do I do? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p>Two solutions: (1) Drop to 15M chart for the entry but keep 30M for zone identification — gives a tighter SL. (2) Reduce position size proportionally so the wide SL still only risks 1–1.5% of account. Never widen your SL mentally after entry — that is the same as having no SL. If the zone is too wide to give a sensible SL (> 30 pts on Gold 30M), skip the trade entirely. Use the RPZ Calculator to pre-check before entering.</p></div>
+  </div>
+
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">What is a derivative vs a future vs an option? (Brahmastra education) <span class="acc-arrow">▼</span></div>
+    <div class="acc-body"><p><strong>Derivative:</strong> Any instrument that derives its value from an underlying asset. The finished product's value comes from the raw material — like pomegranate juice whose price depends on pomegranate prices. Options and Futures are both derivatives.</p><p><strong>Future:</strong> A contract to buy/sell at a fixed price on a future date. Like a farmer agreeing today to sell tomatoes at ₹20/kg in 6 months — both sides are locked in regardless of market price at delivery. In Nifty futures, if you buy at 23800 and it goes to 24800, that 1000-point gain is yours; if it falls, the loss is also fully yours.</p><p><strong>Option:</strong> A right (not obligation) to buy or sell. You pay a premium for the right — like paying ₹50,000 byana on a ₹20L property to lock the price till July. If property value goes to ₹1 crore, you exercise the right. If it falls, you lose only the premium paid. Options give you asymmetric risk.</p></div>
+  </div>
+</div>
+</div>
+
+<script>
+// ── TAB NAVIGATION ──
+function showTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ── COMPONENT DETAIL ──
+const compData = {
+  sheshnag: { title: 'Sheshnag Ji — The Serpentine Line', body: 'Sheshnag Ji is the dynamic multi-period weighted moving average that acts as the central nervous system of the Brahmastra indicator. It is plotted as a golden serpentine line. Key rules: (1) Price almost always returns to test Sheshnag Ji before any meaningful directional move. (2) When price is above Sheshnag Ji = bullish structure; below = bearish. (3) After 4–5 touches, it weakens significantly — reduce size. (4) The most important confluence: Sheshnag Ji + IBZ/ISZ at the same level = Triple Confirmation trade.' },
+  ibz: { title: 'IBZ — Institutional Buying Zone', body: 'The green box on your chart. This is where institutional buyers placed large buy orders — the "big elephant\'s footprint." Rules: First test = full size (highest probability bounce). Second test = 75% size. Third test or more = skip or paper trade only. The IBZ is auto-identified by Brahmastra based on volume and structure. The key setup is: price enters IBZ + GSLV-B candle forms + Sheshnag Ji nearby = Enter long above GSLV-B high, SL below IBZ low.' },
+  isz: { title: 'ISZ — Institutional Selling Zone', body: 'The red box on your chart. Where institutional sellers placed large sell orders. Same freshness rules as IBZ — first test is the strongest. After 3 touches, the zone is "eaten up" and will likely break. Key: When an ISZ breaks with a GSLV-B candle, it flips to become new support (IBZ). The D-RPZ recalculates immediately on a zone break. A GSLV-S candle AT an ISZ = Type 2 short setup.' },
+  cd: { title: 'CD Zone (Cylinder Zone)', body: 'The CD Zone is calculated from the opening range of the session (first 5–7 minutes on Nifty, previous day range for Gold). It defines the probable daily expansion range. Key: CD Zone + Sheshnag Ji alignment = strongest possible entry zone. The CD Zone maps to the previous day\'s high/low band on XAUUSD 30M. When price breaks above/below the CD Zone with volume, it signals range expansion — the 52K level is often the next target.' },
+  chore: { title: 'Chore Candle — Delta Divergence Signal', body: 'The yellow star candle. This is a delta divergence candle: it appears green (up candle) but underneath, sellers dominated the volume (more sell delta than buy delta), OR it appears red but buyers dominated. This contradiction reveals institutional deception — the candle color is lying. The Chore candle MUST be at a reference zone (Sheshnag Ji / IBZ / ISZ / CD Zone) to have meaning. In open air it is noise. One Chore candle = one trade only.' },
+  harki: { title: 'Harki Podi — Fair Value Gap', body: 'Three-candle formation: O (Origin/base candle) → N (iNpulse/impulse candle) → S (Settlement candle). The gap between the top of O and the bottom of S is the Fair Value Gap. When S closes above N\'s high = direct move, no fill needed. When S closes below N\'s high = expect a liquidity grab before filling. Brahmastra\'s version requires the N candle to also show GSLV dominance — a standard FVG without volume confirmation is a lower-quality signal.' },
+  gslvb: { title: 'GSLV-B — Buyer Dominant Candle', body: 'GSLV = Green (buyer dominant) or Blue (buyer dominant with extra strength). This candle appears when buyers controlled the order flow during the candle — buying delta exceeded selling delta. Above Sheshnag Ji = bull confirmation. Multiple consecutive GSLV-B = strong up trend. Key entry: at IBZ, wait for GSLV-B to print, then enter above its high. Never enter on the candle itself — wait for the next confirmation candle close.' },
+  gslvs: { title: 'GSLV-S — Seller Dominant Candle', body: 'The black (or dark red) candle in Brahmastra. Sellers controlled the order flow — selling delta exceeded buying delta. At an ISZ = strong short signal. Multiple GSLV-S = strong downtrend. Key entry: at ISZ, wait for GSLV-S to print, then enter below its low. The GSLV-S at a supply zone is statistically the highest-probability short setup in the entire system.' },
+  pz: { title: 'Point Zero (P₀) — 38.2% Fibonacci', body: 'Point Zero is the internal equilibrium level, corresponding to the 38.2% Fibonacci retracement of the current swing. When price bounces from P₀, the target is the 52K level (61.8% extension). The journey from P₀ to 52K is typically fast and strong — it represents price returning to true value after a retracement. If price fails at P₀ and continues down, expect a test of the Golden Zone (61.8% retracement).' },
+  golden: { title: 'Golden Zone — 0.618 Fibonacci', body: 'The Golden Zone is the 61.8% Fibonacci retracement level, auto-plotted by Brahmastra. This is the "last line of defence" for buyers in a bullish swing. Very high probability reversal zone. If P₀ (38.2%) failed and price reaches Golden Zone, this is a maximum-size entry opportunity. If Golden Zone also fails, the swing structure is broken and the daily bias should be reassessed.' },
+  '52k': { title: '52K Level — 61.8% Extension', body: 'The 52K level is Brahmastra\'s name for the 61.8% Fibonacci extension (upper band). When P₀ holds and price bounces, 52K is the first major target. Breaking 52K with a GSLV-B candle and volume = high conviction continuation move — the next target is the 78.6% level (7N level). The naming convention (52K, 7N) comes from Nifty-era calibration but maps to equivalent Fibonacci levels on XAUUSD.' },
+  rpzcard: { title: 'D-RPZ — Dynamic Risk–Profit Zone', body: 'The D-RPZ is a live-calculated corridor that defines the valid trade range for any setup. Lower boundary = SL anchor. Upper boundary = T1 target. The midpoint is "no-man\'s land" — never enter here as R:R is too tight. The D-RPZ is dynamic: it moves as Sheshnag Ji moves. Go to the RPZ tab for the interactive calculator that computes your lot size, T1/T2/T3 levels, and dollar risk for any XAUUSD setup.' },
+  paman: { title: 'Paman Zone — Session Momentum Zone', body: 'The Paman Zone represents the momentum corridor during the opening window of each session. For Gold 30M, this maps to the London Open (7:00–9:30 GMT) momentum channel. It is strongest in the first 1–2 hours of the session. After 12:00 GMT it weakens significantly. Use as contextual backdrop only: a trade at Sheshnag Ji that also aligns with the Paman Zone direction = stronger conviction. Never use Paman alone as an entry trigger.' },
+  getsetgo: { title: 'Get Set Go (GSG) — Momentum Continuation', body: 'GET: The impulse candle — a big, dominant directional move that creates a zone (institutional footprint). SET: The consolidation candle — must NOT break the GET candle\'s body. It sits inside or just outside, building tension. GO: The trigger candle — breaks above the entire GET+SET structure (for longs) or below (for shorts). Entry is the GO candle break. SL is below the SET candle\'s body (long) or above it (short). GSG works best when the GET candle forms at an existing IBZ, ISZ or Sheshnag Ji level.' }
+};
+
+function expandComp(card, key) {
+  const data = compData[key];
+  if (!data) return;
+  document.getElementById('cd-title').textContent = data.title;
+  document.getElementById('cd-body').innerHTML = data.body;
+  const detail = document.getElementById('comp-detail');
+  detail.style.display = 'block';
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function closeComp() {
+  document.getElementById('comp-detail').style.display = 'none';
+}
+
+// ── CHECKLIST WITH PROGRESS ──
+function updateCL(listId, barId, countId, total) {
+  const checked = document.querySelectorAll('#' + listId + ' input:checked').length;
+  const pct = (checked / total) * 100;
+  document.getElementById(barId).style.width = pct + '%';
+  document.getElementById(countId).textContent = checked + '/' + total;
+  if (pct === 100) {
+    document.getElementById(barId).style.background = 'linear-gradient(90deg,var(--green),#7FFFD4)';
+  } else {
+    document.getElementById(barId).style.background = 'linear-gradient(90deg,var(--gold-dim),var(--gold-bright))';
+  }
+}
+
+function resetCL(listId, barId, countId, total) {
+  document.querySelectorAll('#' + listId + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.getElementById(barId).style.width = '0%';
+  document.getElementById(countId).textContent = '0/' + total;
+  document.getElementById(barId).style.background = 'linear-gradient(90deg,var(--gold-dim),var(--gold-bright))';
+}
+
+// ── TRADE QUALITY SCORER ──
+function updateScore() {
+  const checked = document.querySelectorAll('#score-meter input:checked').length;
+  const numEl = document.getElementById('score-num');
+  const starsEl = document.getElementById('score-stars');
+  const descEl = document.getElementById('score-desc');
+  numEl.textContent = checked + '/10';
+  let stars = '', desc = '', color = '';
+  if (checked <= 2) { stars = '⭐'; desc = '1-star setup — 25% size only. Skip if bias is conflicting.'; color = 'var(--red)'; }
+  else if (checked <= 4) { stars = '⭐⭐'; desc = '2-star setup — 50% size. Acceptable only in clear bias alignment.'; color = 'var(--text)'; }
+  else if (checked <= 6) { stars = '⭐⭐⭐'; desc = '3-star setup — 75% size. Good setup, proceed with discipline.'; color = 'var(--gold)'; }
+  else if (checked <= 8) { stars = '⭐⭐⭐⭐'; desc = '4-star setup — 100% size. High confidence. Execute the plan.'; color = 'var(--green)'; }
+  else { stars = '⭐⭐⭐⭐⭐'; desc = 'MAXIMUM confluence — Triple Confirmation. Full size. Trail aggressively.'; color = 'var(--green)'; }
+  numEl.style.color = color;
+  starsEl.textContent = stars;
+  descEl.textContent = desc;
+  descEl.style.color = color;
+}
+
+function resetScore() {
+  document.querySelectorAll('#score-meter input').forEach(c => c.checked = false);
+  updateScore();
+}
+
+// ── BIAS TOOL ──
+const biasState = {};
+function setBias(step, val) {
+  biasState[step] = val;
+  const btn = document.getElementById('bias-' + step + '-' + val);
+  ['bull', 'bear', 'neutral', 'narrow', 'wide'].forEach(v => {
+    const b = document.getElementById('bias-' + step + '-' + v);
+    if (b) b.className = 'bias-btn';
+  });
+  if (val === 'bull') btn.className = 'bias-btn selected-bull';
+  else if (val === 'bear') btn.className = 'bias-btn selected-bear';
+  else btn.className = 'bias-btn selected-neutral';
+
+  if (step === 'daily') document.getElementById('bias-step2').style.display = 'block';
+  if (step === 'm30') document.getElementById('bias-step3').style.display = 'block';
+  if (step === 'cpr') showBiasResult();
+}
+
+function showBiasResult() {
+  const d = biasState.daily, m = biasState.m30, c = biasState.cpr;
+  if (!d || !m || !c) return;
+  const result = document.getElementById('bias-result');
+  const title = document.getElementById('bias-result-title');
+  const body = document.getElementById('bias-result-body');
+  result.classList.add('visible');
+
+  if (c === 'wide') {
+    title.textContent = '⚠️ Wide CPR — No Live Trades Today';
+    title.style.color = 'var(--red)';
+    body.innerHTML = '<div class="action-line"><span class="al-icon">📖</span><span class="al-text">CPR is Wide. This is a choppy, directionless day. Paper trade all setups — never enter live.</span></div><div class="action-line"><span class="al-icon">👁️</span><span class="al-text">Study zone behavior. Mark how Sheshnag Ji interacts with price without committing capital.</span></div><div class="action-line"><span class="al-icon">🧠</span><span class="al-text">Count this as one of your 66-trade practice sessions. Chart time still counts.</span></div>';
+    return;
+  }
+
+  let titleText = '', titleColor = '', lines = [];
+  if (d === 'bull' && m === 'bull') {
+    titleText = '🟢 Full Bullish Mode — Hunt Longs'; titleColor = 'var(--green)';
+    lines = [
+      { icon: '🎯', text: 'Only take LONG setups today. No shorts, no counter-trend trades.' },
+      { icon: '💰', text: 'Full position size (100%) allowed on 4-star setups at IBZ / Sheshnag Ji.' },
+      { icon: '📍', text: 'Primary setup: Type 1 (Sheshnag Ji bounce) or Type 2 (IBZ first/second test).' },
+      { icon: '🎁', text: 'Narrow CPR = expansion day. Be aggressive on confirmed setups — trail hard to T2/T3.' },
+      { icon: '⛔', text: 'Do NOT enter at ISZ for shorts. Even if it looks perfect — Daily + M30 bias overrides.' }
+    ];
+  } else if (d === 'bear' && m === 'bear') {
+    titleText = '🔴 Full Bearish Mode — Hunt Shorts'; titleColor = 'var(--red)';
+    lines = [
+      { icon: '🎯', text: 'Only take SHORT setups today. No longs, no counter-trend trades.' },
+      { icon: '💰', text: 'Full position size (100%) on 4-star setups at ISZ / Sheshnag Ji from above.' },
+      { icon: '📍', text: 'Primary: Type 1 (Sheshnag Ji rejection from below) or Type 2 (ISZ first/second test).' },
+      { icon: '🎁', text: 'Narrow CPR + full bear bias = one of the highest probability short days in the system.' },
+      { icon: '⛔', text: 'Ignore all long setups. Bias is everything — don\'t swim against the tide.' }
+    ];
+  } else if ((d === 'bull' && m === 'bear') || (d === 'bear' && m === 'bull')) {
+    titleText = '⚡ Be Selective Mode — Conflicting Bias'; titleColor = 'var(--gold)';
+    const preferDir = d === 'bull' ? 'LONGS (with Daily bias)' : 'SHORTS (with Daily bias)';
+    lines = [
+      { icon: '⚠️', text: 'Conflicting bias. Only take ' + preferDir + ' — and only ⭐⭐⭐⭐ setups qualify.' },
+      { icon: '💰', text: 'Maximum 50% position size. The risk of whipsaws is elevated today.' },
+      { icon: '🔍', text: 'Tighten SL. Look for extra confluence (Harki Podi + Sheshnag Ji + D-RPZ edge all together).' },
+      { icon: '📍', text: 'Only at extreme zones (IBZ or ISZ) — no Sheshnag Ji scalps in conflicting bias.' },
+      { icon: '🧘', text: 'If uncertain about a setup\'s quality, default to paper trading it first.' }
+    ];
+  } else {
+    titleText = '⚪ Neutral / Caution Mode'; titleColor = 'var(--text-dim)';
+    lines = [
+      { icon: '⚠️', text: 'Neutral bias — no clear institutional direction. Only 4-star setups at extreme zones.' },
+      { icon: '💰', text: '25–50% position size maximum.' },
+      { icon: '📖', text: 'Favor paper trading. This is a good session to practice pattern identification.' },
+      { icon: '⛔', text: 'Avoid Type 1 (Sheshnag Ji bounce) trades in neutral bias — not enough conviction.' }
+    ];
+  }
+  title.textContent = titleText;
+  title.style.color = titleColor;
+  body.innerHTML = lines.map(l => `<div class="action-line"><span class="al-icon">${l.icon}</span><span class="al-text">${l.text}</span></div>`).join('');
+}
+
+// ── RPZ CALCULATOR ──
+function calcRPZ() {
+  const dir = document.getElementById('rpz-dir').value;
+  const entry = parseFloat(document.getElementById('rpz-entry').value);
+  const sl = parseFloat(document.getElementById('rpz-sl').value);
+  const acct = parseFloat(document.getElementById('rpz-acct').value) || 10000;
+  const riskPct = parseFloat(document.getElementById('rpz-risk-pct').value) || 1.5;
+  const pipVal = parseFloat(document.getElementById('rpz-pipval').value) || 1;
+
+  if (!entry || !sl) {
+    document.getElementById('rpz-output').style.display = 'none';
+    document.getElementById('rpz-placeholder').style.display = 'block';
+    return;
+  }
+
+  const risk = Math.abs(entry - sl);
+  if (risk === 0) return;
+
+  const dollarRisk = (acct * riskPct / 100);
+  const lots = (dollarRisk / (risk * pipVal)).toFixed(2);
+  const t1 = dir === 'long' ? entry + risk * 1.5 : entry - risk * 1.5;
+  const t2 = dir === 'long' ? entry + risk * 2.5 : entry - risk * 2.5;
+  const t3 = dir === 'long' ? entry + risk * 4 : entry - risk * 4;
+
+  let grade = '', gradeColor = '';
+  if (risk <= 10) { grade = 'A+ TIGHT'; gradeColor = 'var(--green)'; }
+  else if (risk <= 20) { grade = 'A GOOD'; gradeColor = 'var(--green)'; }
+  else if (risk <= 30) { grade = 'B ACCEPTABLE'; gradeColor = 'var(--gold)'; }
+  else { grade = 'C WIDE — SIZE DOWN'; gradeColor = 'var(--red)'; }
+
+  document.getElementById('out-risk').textContent = risk.toFixed(1);
+  document.getElementById('out-t1').textContent = t1.toFixed(2);
+  document.getElementById('out-t2').textContent = t2.toFixed(2);
+  document.getElementById('out-t3').textContent = t3.toFixed(2);
+  document.getElementById('out-lots').textContent = lots;
+  document.getElementById('out-dollar-risk').textContent = '$' + dollarRisk.toFixed(0);
+  document.getElementById('out-t1-profit').textContent = '$' + (risk * 1.5 * pipVal * parseFloat(lots)).toFixed(0);
+  document.getElementById('out-grade').textContent = grade;
+  document.getElementById('out-grade').style.color = gradeColor;
+
+  // Visual bar
+  const totalRange = risk * 5;
+  const barContainer = document.getElementById('rpz-bar');
+  const slPct = (risk / totalRange) * 100;
+  const entryPct = (risk / totalRange) * 100;
+  const t1Pct = (risk * 1.5 / totalRange) * 100;
+  const t2Pct = (risk * 2.5 / totalRange) * 100;
+  const t3Pct = (risk * 4 / totalRange) * 100;
+  const rem = 100 - slPct - t1Pct + slPct - t2Pct + t1Pct - t3Pct + t2Pct;
+
+  const slSeg = document.getElementById('rpz-seg-sl');
+  const nomanSeg = document.getElementById('rpz-seg-noman');
+  const t1Seg = document.getElementById('rpz-seg-t1');
+  const t2Seg = document.getElementById('rpz-seg-t2');
+  const t3Seg = document.getElementById('rpz-seg-t3');
+
+  if (dir === 'long') {
+    slSeg.style.left = '0'; slSeg.style.width = slPct + '%';
+    nomanSeg.style.left = slPct + '%'; nomanSeg.style.width = (t1Pct - slPct) + '%';
+    t1Seg.style.left = t1Pct + '%'; t1Seg.style.width = (t2Pct - t1Pct) + '%';
+    t2Seg.style.left = t2Pct + '%'; t2Seg.style.width = (t3Pct - t2Pct) + '%';
+    t3Seg.style.left = t3Pct + '%'; t3Seg.style.width = (100 - t3Pct) + '%';
+  }
+
+  const ticks = document.getElementById('rpz-ticks');
+  ticks.innerHTML = `
+    <span class="rpz-tick" style="left:${slPct}%">${sl.toFixed(1)}<br>SL</span>
+    <span class="rpz-tick" style="left:50%">${entry.toFixed(1)}<br>Entry</span>
+    <span class="rpz-tick" style="left:${t1Pct + slPct/2}%">${t1.toFixed(1)}<br>T1</span>
+  `;
+
+  document.getElementById('rpz-output').style.display = 'block';
+  document.getElementById('rpz-placeholder').style.display = 'none';
+}
+
+// ── JOURNAL ──
+let trades = [];
+try { trades = JSON.parse(localStorage.getItem('brahmastra_trades') || '[]'); } catch(e) {}
+
+function saveTrades() { try { localStorage.setItem('brahmastra_trades', JSON.stringify(trades)); } catch(e) {} }
+
+function calcRR(side, entry, exit, sl) {
+  if (!entry || !exit || !sl) return null;
+  const risk = Math.abs(entry - sl);
+  if (risk === 0) return null;
+  const reward = side === 'long' ? exit - entry : entry - exit;
+  return (reward / risk).toFixed(2);
+}
+
+function liveRR() {
+  const side = document.getElementById('j-side').value;
+  const entry = parseFloat(document.getElementById('j-entry').value);
+  const exit = parseFloat(document.getElementById('j-exit').value);
+  const sl = parseFloat(document.getElementById('j-sl').value);
+  const preview = document.getElementById('rr-preview');
+  if (!entry || !sl) { preview.style.display = 'none'; return; }
+  preview.style.display = 'flex';
+  const risk = Math.abs(entry - sl);
+  document.getElementById('rr-risk').textContent = risk.toFixed(1);
+  if (!exit) { document.getElementById('rr-reward').textContent = '—'; document.getElementById('rr-ratio').textContent = '—'; return; }
+  const reward = side === 'long' ? exit - entry : entry - exit;
+  const rr = (reward / risk).toFixed(2);
+  document.getElementById('rr-reward').textContent = reward.toFixed(1);
+  document.getElementById('rr-ratio').textContent = rr + 'R';
+  const rrNum = parseFloat(rr);
+  const fillPct = Math.min(Math.max((rrNum / 4) * 100, 0), 100);
+  document.getElementById('rr-bar-fill').style.width = fillPct + '%';
+  document.getElementById('rr-bar-fill').style.background = rrNum >= 1.5 ? 'var(--green)' : rrNum >= 1 ? 'var(--gold)' : 'var(--red)';
+  document.getElementById('rr-ratio').style.color = rrNum >= 1.5 ? 'var(--green)' : rrNum >= 1 ? 'var(--gold)' : 'var(--red)';
+  const grade = rrNum >= 3 ? '★ EXCELLENT' : rrNum >= 2 ? '★ GREAT' : rrNum >= 1.5 ? '✓ VALID' : rrNum >= 1 ? '⚠ MARGINAL' : '✗ SKIP';
+  document.getElementById('rr-grade').textContent = grade;
+}
+
+function addTrade() {
+  const d = {
+    id: Date.now(),
+    date: document.getElementById('j-date').value || new Date().toISOString().split('T')[0],
+    session: document.getElementById('j-session').value,
+    side: document.getElementById('j-side').value,
+    setup: document.getElementById('j-setup').value,
+    entry: parseFloat(document.getElementById('j-entry').value) || 0,
+    exit: parseFloat(document.getElementById('j-exit').value) || 0,
+    sl: parseFloat(document.getElementById('j-sl').value) || 0,
+    stars: document.getElementById('j-stars').value,
+    bias: document.getElementById('j-bias').value,
+    checklist: document.getElementById('j-checklist').value,
+    notes: document.getElementById('j-notes').value,
+    emotion: document.getElementById('j-emotion').value
+  };
+  if (!d.entry) { alert('Please enter at minimum an entry price.'); return; }
+  trades.unshift(d);
+  saveTrades();
+  renderJournal();
+  clearForm();
+}
+
+function deleteTrade(id) {
+  trades = trades.filter(t => t.id !== id);
+  saveTrades();
+  renderJournal();
+}
+
+function clearJournal() {
+  if (confirm('Delete all journal entries? This cannot be undone.')) { trades = []; saveTrades(); renderJournal(); }
+}
+
+function clearForm() {
+  ['j-entry', 'j-exit', 'j-sl', 'j-notes'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('j-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('rr-preview').style.display = 'none';
+}
+
+function renderJournal() {
+  const cont = document.getElementById('journal-entries');
+  const btn = document.getElementById('clear-journal-btn');
+  if (!trades.length) {
+    cont.innerHTML = '<div class="empty-state">No trades logged yet. Your journal is waiting for its first entry.</div>';
+    btn.style.display = 'none';
+    updateStats([]);
+    return;
+  }
+  btn.style.display = 'inline-block';
+  let html = '';
+  trades.forEach(t => {
+    const sideLabel = t.side === 'long' ? 'BUY' : 'SELL';
+    let pnl = 0;
+    if (t.entry && t.exit) pnl = t.side === 'long' ? (t.exit - t.entry) : (t.entry - t.exit);
+    const pnlClass = pnl >= 0 ? 'pos' : 'neg';
+    const pnlStr = pnl >= 0 ? '+' + pnl.toFixed(1) : pnl.toFixed(1);
+    const rr = calcRR(t.side, t.entry, t.exit, t.sl);
+    const stars = '⭐'.repeat(parseInt(t.stars) || 1);
+    html += `<div class="journal-entry">
+      <div class="entry-side ${t.side}">${sideLabel}</div>
+      <div class="entry-main">
+        <div class="entry-date">${t.date} · ${t.session} · ${stars} · Bias: ${t.bias}</div>
+        <div class="entry-setup">${t.setup}</div>
+        <div class="entry-notes">
+          ${t.entry ? 'Entry: ' + t.entry + ' ' : ''}${t.exit ? '→ Exit: ' + t.exit + ' ' : ''}${t.sl ? '| SL: ' + t.sl : ''}
+          ${t.notes ? '<br><em style="color:var(--text-dim)">' + escHtml(t.notes) + '</em>' : ''}
+          <br><span style="font-size:12px;color:var(--text-dim)">Checklist: ${t.checklist} · Emotion: ${t.emotion}/5</span>
+        </div>
+      </div>
+      <div class="entry-pnl">
+        <div class="pnl-val ${pnlClass}">${pnl !== 0 ? pnlStr + 'pts' : '—'}</div>
+        ${rr ? '<div class="pnl-rr">R:R ' + rr + '</div>' : ''}
+        <div class="entry-del" onclick="deleteTrade(${t.id})">✕</div>
+      </div>
+    </div>`;
+  });
+  cont.innerHTML = html;
+  updateStats(trades);
+}
+
+function escHtml(str) {
+  const d = document.createElement('div'); d.textContent = str; return d.innerHTML;
+}
+
+function updateStats(trades) {
+  const wins = trades.filter(t => { if (!t.entry || !t.exit) return false; return (t.side === 'long' ? t.exit - t.entry : t.entry - t.exit) > 0; });
+  const losses = trades.filter(t => { if (!t.entry || !t.exit) return false; return (t.side === 'long' ? t.exit - t.entry : t.entry - t.exit) < 0; });
+  const totalPnl = trades.reduce((a, t) => { if (!t.entry || !t.exit) return a; return a + (t.side === 'long' ? t.exit - t.entry : t.entry - t.exit); }, 0);
+  const rrs = trades.map(t => calcRR(t.side, t.entry, t.exit, t.sl)).filter(r => r !== null).map(Number);
+  const avgRR = rrs.length ? (rrs.reduce((a, b) => a + b, 0) / rrs.length).toFixed(2) : '—';
+  const wr = trades.length ? Math.round(wins.length / trades.length * 100) + '%' : '—';
+  document.getElementById('stat-total').textContent = trades.length;
+  document.getElementById('stat-wins').textContent = wins.length;
+  document.getElementById('stat-losses').textContent = losses.length;
+  document.getElementById('stat-wr').textContent = wr;
+  const pnlEl = document.getElementById('stat-pnl');
+  pnlEl.textContent = (totalPnl >= 0 ? '+' : '') + totalPnl.toFixed(1);
+  pnlEl.className = 'stat-val ' + (totalPnl >= 0 ? 'pos' : 'neg');
+  document.getElementById('stat-avgrr').textContent = avgRR;
+  // 66 habit tracker
+  const count = trades.length;
+  document.getElementById('stat-66').textContent = count;
+  const pct = Math.min((count / 66) * 100, 100);
+  document.getElementById('habit-bar').style.width = pct + '%';
+  document.getElementById('habit-label').textContent = count + ' of 66 trades completed' + (count >= 66 ? ' ✓ HABIT FORMED!' : '');
+}
+
+// ── INIT ──
+document.getElementById('j-date').value = new Date().toISOString().split('T')[0];
+renderJournal();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "File size: $(wc -c < /mnt/user-data/outputs/brahmastra_gold_trading_system.html) bytes"
+echo "Line count: $(wc -l < /mnt/user-data/outputs/brahmastra_gold_trading_system.html)"
